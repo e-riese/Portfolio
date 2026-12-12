@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Non-Linear Relationships Between Income and Democracy</title>
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --border: #d1dbe8;
+    --accent: #0d9488;
+    --accent2: #0284c7;
+    --muted: #94a3b8;
+    --text: #0f172a;
+    --text-dim: #475569;
+    --radius: 10px;
+  }
+  body.dark {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --border: #1e2330;
+    --accent: #6ee7b7;
+    --accent2: #38bdf8;
+    --muted: #4b5568;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+  }
+  body { transition: background .2s ease, color .2s ease; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+  header.doc-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .doc-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  .doc-meta {
+    font-size: .92rem;
+    color: var(--text-dim);
+  }
+  .doc-meta span + span::before {
+    content: '·';
+    margin: 0 8px;
+    color: var(--muted);
+  }
+  .doc-note {
+    font-size: .8rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 44px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-of-type { margin-top: 0; }
+  h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 12px;
+  }
+  p {
+    font-size: .96rem;
+    color: var(--text-dim);
+    margin: 0 0 16px;
+    text-align: justify;
+  }
+  sup.fn {
+    font-size: .72rem;
+    margin-left: 1px;
+  }
+  sup.fn a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  sup.fn a:hover { text-decoration: underline; }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 480px;
+    font-size: .8rem;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--text);
+    padding: 4px 0 10px;
+  }
+  caption .cap-fn { font-weight: 400; font-size: .8rem; }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+    color: var(--text-dim);
+  }
+  th {
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  .table-note {
+    font-size: .78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 28px;
+  }
+
+  .references p {
+    text-align: left;
+    font-size: .88rem;
+    margin-bottom: 12px;
+  }
+
+  ol.footnotes {
+    font-size: .82rem;
+    color: var(--text-dim);
+    padding-left: 20px;
+  }
+  ol.footnotes li { margin-bottom: 10px; }
+  ol.footnotes a.fn-back { color: var(--accent2); text-decoration: none; margin-left: 4px; }
+
+  @media (max-width: 600px) {
+    .page { padding: 32px 16px 60px; }
+    .doc-title { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<script>
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+  }
+</script>
+<div class="page">
+
+  <header class="doc-header">
+    <div class="doc-title">Non-Linear Relationships Between Income and Democracy</div>
+    <div class="doc-meta">
+      <span>Elizabeth Riese</span>
+      <span>Winter 2021</span>
+    </div>
+  </header>
+
+  <h2>Regression Analysis</h2>
+  <p>
+    This analysis has the intention of verifying the research conducted in Acemoglu, et al. (2008) which
+    investigates the relationship between income on democracy. Income levels for decades have been championed
+    by the modernization hypothesis as a key causal effect into creating democratic societies. Acemoglu, et al.
+    (2008) found that there is little evidence to support this. A positive correlation between the two was
+    acknowledged, but it was also speculated that causational variables for democracy are most likely explained
+    by other factors. In their research they also briefly mention that they conducted regressions with
+    non-linear interactions between income and other variables, but did not report the results. They found
+    that there was no evidence for any relationships. As an extension of their research, this paper will
+    analyze if there is non-linear relationship between income and democracy.
+    <sup class="fn">[<a href="#fn1" id="fnref1">1</a>]</sup>
+  </p>
+
+  <p>
+    The measure of democracy used in this report is the Augmented Freedom House Political Rights Index
+    developed by Acemoglu, et al (2008), and is the response variable for this research. It is the Freedom
+    House Political Rights Index from the Freedom House Organization. It is supplemented with related data
+    from Kenneth A. Bollen (1990, 2001) for certain years. This index is also supplemented with data from the
+    Polity IV dataset and the Polity's Democracy and Autocracy indices (see Monty G. Marshall and Keith Jaggers
+    2004). The indices are transformed to be between 0 and 1 with one being the most democratic. The main
+    explanatory variable used is the log real GDP per capita lagged to fit the time frames of the panel data
+    appropriately. The real GDP is in parity purchasing power and is taken from the Penn World database. Other
+    supplementary explanatory variables include average years of schooling, percentage of the population in
+    certain age groups (the groups are specified in Table 1) and the log of total population. All these
+    variables had to be lag adjusted to accurate demonstrate the timing of the effects of variables. The type
+    of data used is panel data where the significance of year-fixed and country-fixed effects are taken into
+    account, in addition to robust standard error clustering. The sample period is from 1960 to 2000 and each
+    observation corresponds to 5-year intervals. 147 countries are used in the subsample for this paper.
+  </p>
+
+  <p>
+    <sup class="fn">[<a href="#fn2" id="fnref2">2</a>]</sup>
+    Regression 1 is the econometric model for the Augmented Freedom House Political Rights Index regressed on
+    the five-year lagged log of Real GDP per Capita. This model predicts that for every 1% increase in the GDP
+    per capita, there should be an increase in the Augmented Freedom House Political Rights Index by 0.00225
+    points <sup class="fn">[<a href="#fn3" id="fnref3">3</a>]</sup> holding all other independent variables
+    constant. This is quite a small change, especially when considering that this value represents only a 0.2%
+    change in the democracy index. The p-value for this estimation suggests that the estimate is statistically
+    significant at the 1% level. The confidence interval suggests that 95% of the time, for a 1% increase in
+    the GDP per capita, we would expect the average increase in the index to be between 0.00201 and 0.00250.
+    This narrow interval suggests a high degree of certainty in this estimate.
+  </p>
+
+  <p>
+    It appears that when solely looking at the effect of income on democracy, the regression in itself suggest
+    that there is a statistically significant relationship between the two variables. This however is not a
+    fully accurate representation of the situation. To fairly account for the sampling methodology in the
+    model, it is necessary to take into account certain controls. Regressions 2 through 6 gradually introduce
+    new controls which may also affect the relationship between income and democracy.
+  </p>
+
+  <p>
+    Only 147 countries have been sampled in this regression, but it is intended to be able to draw conclusions
+    about the greater population, which in this context is every single country. To account for this, key
+    controls include clustering the standard errors at the country level. These were included in Regression 2
+    and onwards. The estimates do not change from Regression 1 after introducing standard errors clustered at
+    country levels, and the estimate remains statistically significant at the 1% level. The confidence interval
+    however does widen slightly, and the standard error increases, suggesting slightly less certainly in the
+    results. The results do not need to change drastically for this step to be necessary for fairer results. It
+    seems quite likely that this model suffers from omitted variable bias, since democracy is such a complex
+    variable with many underlying variables which may affect it. A time invariant factor that varies with
+    democracy and income systematically may be certain country-specific characteristics (e.g. climate,
+    geography, culture etc.) which would significantly bias results.
+  </p>
+
+  <p>
+    Regression 3 includes fixed effects for countries in the sample. It predicts that for every 1% increase in
+    the GDP per capita, there should be an increase in the Augmented Freedom House Political Rights Index by
+    0.00055 points holding all other independent variables constant. This is even smaller (less than half) of
+    what was predicted in the previous two regressions, and it is only statistically significant at the 10%
+    level. The standard error has also increased by more than half the previous regression. The confidence
+    interval suggests that 95% of the time, for a 1% increase in the GDP per capita, we would expect the
+    average increase in the index to be between -0.00005 and 0.00120. This is a questionable result since it
+    suggests the average democracy levels may increase or decrease 95% of the time, and the interval is much
+    larger suggesting less certainty. Fixed country specific factors have been controlled for in this
+    regression, yet controls for time varying confounders has not. Without this it is likely that there is
+    omitted variable bias occurring in the regression since panel data is being used. There may be factors
+    which do not change over time, but still affect democracy and income (e.g. certain economic or diplomatic
+    agreements that multiple countries have agreed to over decades).
+  </p>
+
+  <p>
+    Regression 4 includes year fixed effects. It predicts that for every 1% increase in the GDP per capita,
+    there should be an increase in the Augmented Freedom House Political Rights Index by 0.00059 points holding
+    all other independent variables constant. This is marginally larger than the estimate from Regression 3,
+    but still quite a small change in the overall index. The standard error has once again increased, and the
+    coefficient estimate does not appear to be statistically significant even at the 10% level. The confidence
+    interval suggests that 95% of the time, for a 1% increase in the GDP per capita, we would expect the
+    average increase in the index to be between -0.0024 and 0.0142. So once again there is less certainty if
+    the change in the index will go up or down. The exclusion of the year fixed effects was tested with an
+    F-test. The F-test result was 6.76 with a statistically significant p-value at the 1% level. This indicates
+    that the hypothesis that the coefficients for all years are jointly insignificant should be rejected.
+    Therefore, there is statistical evidence that year fixed effects are required in this model to get valid
+    results.
+  </p>
+
+  <p>
+    Regression 5 looks at the effect of certain demographic controls, specifically age groups, education and
+    log population. Age was regressed as a dummy variable with the base case being the middle age group
+    consisting of people aged 30-45. A subsample of the data was used for this regression since missing data
+    was omitted, and the same specifications as Regression 4 were conducted on the subsample. This model
+    predicted that for every 1% increase in the GDP per capita, there should be a decrease in the Augmented
+    Freedom House Political Rights Index by 0.00023 points holding all other independent variables constant.
+    Income is now predicted to cause a decrease in the democracy which is conflicts with the modernization
+    hypothesis that suggests the opposite. The magnitude of the coefficient is much smaller once again,
+    suggesting there is less change in the democracy index. The p-value is also not statistically significant
+    even at the 10% level. The regression also predicts that 95% of the time, for a 1% increase in the GDP per
+    capita, it is expected that the average increase in the democracy index should be between -0.00120 and
+    0.00076. Again, this is a questionable result since it suggests the democracy levels may go up or down
+    given income and the interval has widened. Testing the exclusion of the year-fixed effects, once again the
+    p-value is significant at the 1% level. There is thus statistical evidence that year fixed effects are
+    required in this model to get valid results. It appears so far, as we begin to add more controls and more
+    independent variables proposed by the modernization hypothesis, the less statistically significant and
+    less coherent the results from the regression become.
+  </p>
+
+  <p>
+    The final regression does not use the subsample to run the regression, but automatically omits missing
+    data and obtains slightly different results. This model predicted that for every 1% increase in the GDP
+    per capita, there should be an increase in the Augmented Freedom House Political Rights Index by 0.00016
+    points holding all other independent variables constant. This is the smallest predicted coefficient and
+    has significantly decreased from Regression 5. It now implies that income should increase democracy rather
+    than the reverse found in Regression 5, and, this estimate is still not statistically significant at the
+    10% level. This all suggests a lack of robustness for income as a predictor of democracy.
+  </p>
+
+  <p>
+    The exclusion of the year fixed effects, age controls, and demographic controls (education and log
+    population), were each tested respectively. Year fixed effects were found to be statistically significant
+    at the 1% level and age controls were found to be statistically significant at the 10% level. The
+    demographic controls which included education and population however were found to not be significant
+    even at the 10% level. This suggests that education and population size do not affect the democracy index
+    in a statistically significant way and should be excluded from the model. Conversely, this suggests that
+    year fixed effects and age controls are required for this model to get valid results.
+  </p>
+
+  <p>
+    This model predicts that for every average schooling year increase, there will be a decrease in the
+    Augmented Freedom House Political Rights Index by 0.004 points holding all other independent variables
+    constant. For the log population value, it suggests that a 1% increase in the log population would imply a
+    decrease in the index by -0.00104 points, when compared to a 1% increase in the middle age population.
+    Neither estimate was statistically significant, and both very small estimates given the scale of the data.
+    This further suggests that education and population are not relevant to explaining the democracy index or
+    that there may be some multicollinearity error in these variables.
+  </p>
+
+  <p>
+    All the age dummy variables appeared to be statistically significant at the 10% level or lower when
+    compared to the base case of a middle-aged population. It suggests that a 1% increase in population of very
+    young people would imply an increase in the index by 2.618 more, then when compared to a 1% increase in the
+    middle age population. For young, old, and very old populations it suggests similarly a 1% increase in each
+    of these populations holding all other independent variables constant would lead to a 2.109, 3.070 and
+    3.466 greater increase in the index respectively, when compared to a 1% increase in the middle age
+    population.
+  </p>
+
+  <p>
+    It appears that there is an overarching pattern; as a more accurate regression model is constructed for
+    income and democracy, the results gradually become more statistically insignificant. This agrees with the
+    results found in Acemoglu, et al (2008). They found that there is not much statistical evidence to support
+    a causal relationship between income and democracy, in addition to other variables related to the tenets of
+    the modernization hypothesis.
+  </p>
+
+  <h2>II - Base Specification Regression Analysis MLR Assumptions</h2>
+  <p>
+    We have assumed that the true population model is linear in parameters. Given the nature of the panel
+    series data it is difficult to check with a scatter plot if there is a linear relationship due to clusters
+    of data corresponding to year and countries. The previous research from Acemoglu, et al (2008) assumes the
+    data to be linear in parameters, but does so in order to build on past research to verify the model's
+    appropriateness in other aspects. The same is done in this report, but the extension will examine other
+    possible relationships. It is one of the weaker assumptions so it would not heavily skew the results to
+    assume this.
+  </p>
+
+  <p>
+    The sampling was not done completely randomly. The same number of observations was gathered for each
+    country and time frame such that a fair weighted representation of these variables was chosen. Having more
+    or less data from one country or one specific year would skew the data. The random sampling assumption does
+    not hold completely, but it was necessary to choose the data as such to prevent bias. The specific time
+    frames and countries observations have necessary random components such as the averaged values for
+    demographics variables. Random sampling is also a weak assumption. Given this, the assumption not holding
+    fully will not severely affect the results.
+  </p>
+
+  <p>
+    By quickly opening the data set it is evident that there are no constant values for any of the independent
+    variables. There also does not appear to be any exact linear relationship between the independent variables
+    since no variable is directly comprised of one another. Although individual F-tests were conducted, a table
+    of correlations between all the independent variables was also constructed (See Table 4). It appears that
+    all, apart from the young, age group variables and the education variable are highly correlated above 70%
+    with other independent variables, but none are perfectly correlated.
+    <sup class="fn">[<a href="#fn4" id="fnref4">4</a>]</sup>
+    It is likely that the no perfect collinearity assumption holds.
+  </p>
+
+  <p>
+    The zero conditional mean is a strong assumption that is impossible to ever conclusively assume. However,
+    by trying multiple regressions with different independent variables, it is possible to get close to a true
+    answer by examining the effects and effectiveness of different independent variable combinations to
+    determine omitted variable bias. Based on the nature of the panel data used in this analysis, the
+    year-fixed effects and the country-fixed effects needed to be included to account for clustering and allow
+    a fair representation across different countries and time. When these variables are included in the model
+    real GDP per capita became statistical insignificant.
+    <sup class="fn">[<a href="#fn5" id="fnref5">5</a>]</sup>
+    Yet the F-test suggests that the year-fixed effects are necessary for modelling correctly. This suggests
+    that income does not affect democracy in the way suggested by the modernization hypothesis. Or, if so,
+    there may be other key variables that are missing which work in conjunction with income to do so. These
+    are most likely neither total population nor education level since their F-tests also were statistically
+    insignificant. It is thus assumed these two variables should be removed from the model.
+  </p>
+
+  <p>
+    Overall, it seems appropriate to use a multiple linear regression model given that attention is paid to the
+    statistical significance of certain explanatory variables added.
+    <sup class="fn">[<a href="#fn6" id="fnref6">6</a>]</sup>
+  </p>
+
+  <h2>Extended Analysis: Income Squared</h2>
+  <p>
+    To further the research of Acemoglu, et al. (2008), the square of income was included in the regression.
+    The was first with demographic controls, and then without when their F-test deemed them still statistically
+    insignificant similar to the base specification they were removed. Regression 7 predicted that for every 1%
+    increase in the GDP per capita, there should be a decrease in the Augmented Freedom House Political Rights
+    Index by 0.00160 points holding all other independent variables constant. It also predicted that for every
+    1% increase in the GDP per capita, there should be an increase in the Augmented Freedom House Political
+    Rights Index by 0.00002 points holding all other independent variables constant. These results were both
+    not statistically significant even at the 10% level, and took into account all the same controls as
+    regression 6. These changes overall are also very small, particularly the squared income variable. The
+    confidence interval for the squared income implies that 95% of the time, for a 1% increase in the GDP per
+    capita, we would expect the average increase in the index to be between -0.00049 and 0.00053. This interval
+    is narrow given that the standard error is 0.00026, which suggests a high degree of certainty in this
+    estimate. That being said the fact that 95% of the time the average change in the index could go up or down
+    doesn't seem like a very conclusive result. This evidence further demonstrates that there is no
+    relationship between income and democracy beyond just a linear relationship.
+  </p>
+
+  <p>
+    Essentially the exact same pattern was found in regression 8, but the lack of demographic controls changed
+    the coefficient estimates slightly. Removing the demographic controls also lowered the standard errors
+    significantly. Regression 8 predicted that for every 1% increase in the GDP per capita, there should be a
+    decrease in the Augmented Freedom House Political Rights Index by 0.00146 points holding all other
+    independent variables constant. It also predicted that for every 1% increase in the GDP per capita, there
+    should be an increase in the Augmented Freedom House Political Rights Index by 0.00013 points holding all
+    other independent variables constant. These results were both not statistically significant even at the
+    10% level, and took into account all the same controls as regression 6. These changes overall are also
+    very small, particularly the squared income variable. Its confidence interval implies that 95% of the time,
+    for a 1% increase in the GDP per capita, we would expect the average increase in the index to be between
+    -0.0021 and 0.0048. This interval is narrow given that the standard error is 0.00018, which suggests a high
+    degree of certainty in this estimate. This confidence interval also implies that the average change in the
+    index could go up or down, which doesn't seem like a very conclusive result.
+  </p>
+
+  <p>
+    These results adhere to the brief mention of a similar process in Acemoglu, et al. (2008). There still
+    does not appear to be any relationship between income and democracy even with a non-linear model.
+  </p>
+
+  <p>
+    The main findings of this research show that there is no strong evidence of a relationship between income
+    and democracy, linear or quadratic. It is still possible that another type of non-linear relationship may
+    fit the data better, however Acemoglu, et al. (2008) also briefly mentions trying nonmonotonic effects
+    which also yielded no statistically significant relationship.
+  </p>
+
+  <p>
+    In one journal article by Bartolucci and Moral-Benito (2012) they perform the same analysis on income and
+    income squared using Acemoglu, et al. (2008) as a starting point as was done here. They found similar
+    results where income squared had no effect on democracy. They did however, find that when they made the
+    conditions more stringent, by comparing low-income countries to high-income countries, that a pattern would
+    emerge. Low-income countries experienced a significant non-linear effect of income on democracy even after
+    controlling for country specific effects. After a certain threshold of income was attain this effect would
+    vanish. This is significant evidence that there may be an underlying relationship between income and
+    democracy but in very specific situations which indicates that the zero mean condition is most likely not
+    held in the base specifications and extended research.
+  </p>
+
+  <h2>Conclusion</h2>
+  <p>
+    The underlying mechanisms for the development of democracy are multifaceted and deeply complex. Using
+    regression as a tool to identify causal relationships is often tricky to navigate when it can only
+    conclusively draw correlative ones. With the base specification regressions it seems that there isn't much
+    to suggest that income causes democracy, just as was concluded in Acemoglu, et al. (2008). Their
+    relationship is most appropriately deemed correlational, and it seems some other explanation must be out
+    there for what creates a democracy. It appears that a quadratic relationship also does not yield
+    statistically significant results between income and democracy. However, there is additional research out
+    there, such as Bartolucci and Moral-Benito (2012), which suggests in certain cases there may be a
+    significant link between the two. Income may have a non-linear effect for low-income countries, then when
+    a certain threshold for a country's income is reached the effect disappears. With that in mind, it seems
+    that it may be possible that there are special cases of causal income effects on democracy which have yet
+    to be touched upon by Acemoglu, et al. (2008), and these effects appear to be much more subtle and may only
+    exhibit in more clandestine circumstances.
+  </p>
+
+  <h2>References</h2>
+  <div class="references">
+    <p>Acemoglu, Daron, et al. "Income and Democracy." <em>American Economic Review</em>, vol. 98, no. 3, May 2008, pp. 808–842, economics.mit.edu/files/5677, 10.1257/aer.98.3.808. Accessed 11 Mar. 2019.</p>
+    <p>Barro, Robert J. 1999. "Determinants of Democracy." <em>Journal of Political Economy</em>, 107(6): S158–83.</p>
+    <p>Bartolucci, Cristian, and Enrique Moral-Benito. "Income and Democracy: Revisiting the Evidence." <em>Economic Letters</em>, vol. 117, no. 3, Dec. 2012, pp. 844–847. Science Direct, doi.org/10.1016/j.econlet.2012.08.045., 10.1016. Accessed 22 Apr. 2021.</p>
+    <p>Bollen, Kenneth A. "Cross-National Indicators of Liberal Democracy, 1950–1990." 2nd ICPSR version. Chapel Hill, NC: University of North Carolina, 1998. Inter-university Consortium for Political and Social Research, 2001.</p>
+    <p>Bollen, Kenneth A. "Political Democracy: Conceptual and Measurement Traps." <em>Studies in Comparative International Development</em>, vol. 25, no. 1, Mar. 1990, pp. 7–24, 10.1007/bf02716903. Accessed 12 Jan. 2020.</p>
+    <p>Barro, Robert J., and Jong-Wha Lee. 2000. "International Data on Educational Attainment: Updates and Implications." Center for International Development Working Paper 42–2000.</p>
+    <p>Marshall, Monty G. and Keith Jaggers. 2004. "Political Regime Characteristics and Transitions, 1800–2002." College Park, MD: Polity IV Project, University of Maryland, McEvedy, Colin and Richard Jones. 1975. Atlas of World Population History. New York: Facts on File.</p>
+    <p>Heston, Alan, Robert Summers, and Bettina Aten. 2002. Penn World Tables Version 6.1. Philadelphia: Center for International Comparisons at the University of Pennsylvania.</p>
+    <p>Lipset, Seymour M. 1959. "Some Social Requisites of Democracy: Economic Development and Political Legitimacy." <em>American Political Science Review</em>, 53(1): 69-105.</p>
+    <p>Spittel, Michael L., et al. "Educational Attainment and Life Expectancy: A Perspective from the NIH Office of Behavioral and Social Sciences Research." <em>Social Science &amp; Medicine</em>, vol. 127, Feb. 2015, pp. 203–205, www.deepdyve.com/lp/elsevier/educational-attainment-and-life-expectancy-a-perspective-from-the-nih-ZHQC2Su0d3, 10.1016/j.socscimed.2014.11.017.</p>
+    <p>United Nations Population Division. 2003. World Population Prospects: The 2002 Revision. Disc. New York.</p>
+    <p>Wooldridge, Jeffrey M. <em>Introductory Econometrics: A Modern Approach.</em> 7th ed., S.L., Cengage Learning, 2020, p. 57, p. 85, p.013, p. 189.</p>
+    <p>World Bank. 2002. World Development Indicators. CD-ROM and Book. Washington, DC.</p>
+  </div>
+
+  <h2>Footnotes</h2>
+  <ol class="footnotes">
+    <li id="fn1">Table 1 summarizes the statistical descriptions of the data, such as: the mean, standard deviation, frequency and maximum &amp; minimum values of the different variables. Table 3 gives a short description of all the variables used as a quick reference throughout, with specific subgroups of categorical data listed. These tables should be referred to throughout this section. <a class="fn-back" href="#fnref1">↩</a></li>
+    <li id="fn2">Table 2 documents the base specification regressions results and should be referred to throughout this section. Table 4 and 5 demonstrate the omitted variable bias that each independent variable possesses, and can be used as a reference when observing the change in log real GDP per capita from regression 1 through 6. <a class="fn-back" href="#fnref2">↩</a></li>
+    <li id="fn3">0.01 * 0.226 = 0.00226, approximately 0.002. Similar calculations used for other coefficient estimation results. <a class="fn-back" href="#fnref3">↩</a></li>
+    <li id="fn4">See Table 5 for all correlation values <a class="fn-back" href="#fnref4">↩</a></li>
+    <li id="fn5">See Table 2 to compare coefficient estimates <a class="fn-back" href="#fnref5">↩</a></li>
+    <li id="fn6">Table 5 documents the base specification regressions results and should be referred to throughout this section. <a class="fn-back" href="#fnref6">↩</a></li>
+    <li id="fn7">See Table 3 for description of variables. <a class="fn-back" href="#fnref7">↩</a></li>
+    <li id="fn8">See also Acemoglu, et al. (2008) <a class="fn-back" href="#fnref8">↩</a></li>
+    <li id="fn9">Note: The bias of independent variable towards lag vaccination was determined by using Table 3.2 from Wooldridge's Introductory Econometrics, page 85 (see References). Correlation values are taken from Table 4. <a class="fn-back" href="#fnref9">↩</a></li>
+  </ol>
+
+  <h2>Tables and Figures</h2>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 1: Descriptive Statistics for Variables Used in Analysis <span class="cap-fn">[<a href="#fn7" id="fnref7">7</a>]</span></caption>
+      <thead>
+        <tr><th>Variable Name</th><th>Mean</th><th>Std. Dev.</th><th>Minimum</th><th>Maximum</th><th>Observations</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Augmented Freedom House Political Rights Index</td><td>0.568</td><td>0.358</td><td>0.000</td><td>1.000</td><td>1194</td></tr>
+        <tr><td>Log Real GDP Per Capita</td><td>8.165</td><td>1.037</td><td>5.774</td><td>10.692</td><td>1199</td></tr>
+        <tr><td>Log of Total Population in Thousands</td><td>8.682</td><td>1.907</td><td>3.714</td><td>14.049</td><td>1308</td></tr>
+        <tr><td>Average Schooling Years</td><td>4.458</td><td>2.874</td><td>0.042</td><td>12.179</td><td>722</td></tr>
+        <tr><td>Age Group Very Young</td><td>0.363</td><td>0.095</td><td>0.143</td><td>0.516</td><td>1551</td></tr>
+        <tr><td>Age Group Young</td><td>0.255</td><td>0.026</td><td>0.169</td><td>0.347</td><td>1551</td></tr>
+        <tr><td>Age Group Middle Age</td><td>0.175</td><td>0.030</td><td>0.090</td><td>0.298</td><td>1551</td></tr>
+        <tr><td>Age Group Old</td><td>0.118</td><td>0.037</td><td>0.056</td><td>0.222</td><td>1551</td></tr>
+        <tr><td>Age Group Very Old</td><td>0.088</td><td>0.049</td><td>0.032</td><td>0.241</td><td>1551</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 2: Regressions of Lagged Log Real GDP per Capita on Augmented Freedom House Political Rights Index – Base Specifications</caption>
+      <thead>
+        <tr><th></th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lag of Log Real GDP per capita</td><td>0.226*** (0.007)<br>0.211, 0.240</td><td>0.226*** (0.013)<br>0.200, 0.250</td><td>0.055* (0.031)<br>-0.005, 0.115</td><td>0.059 (0.042)<br>-0.024, 0.142</td><td>-0.023 (0.050)<br>-0.122, 0.076</td><td>0.016 (0.049)<br>-0.082, 0.114</td></tr>
+        <tr><td>Age group: Very Young</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>2.618*** (0.880)</td></tr>
+        <tr><td>Age group: Young</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>2.109** (0.949)</td></tr>
+        <tr><td>Age group: Old</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>3.070** (1.498)</td></tr>
+        <tr><td>Age group: Very Old</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>3.466* (1.801)</td></tr>
+        <tr><td>Education</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>-0.004 (0.022)</td></tr>
+        <tr><td>Log Population</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>-0.104 (0.124)</td></tr>
+        <tr><td>F-stat: Year Fixed Effects</td><td>—</td><td>—</td><td>—</td><td>6.76*** (0.000)</td><td>5.22*** (0.000)</td><td>6.46*** (0.000)</td></tr>
+        <tr><td>F-stat: Age Controls</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>2.45* (0.052)</td></tr>
+        <tr><td>F-stat: Demographic Controls</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0.40 (0.672)</td></tr>
+        <tr><td>Year Fixed Effects</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Country Fixed Effects</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Clustered Standard Err.</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Demographic Sample</td><td>No</td><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Number of Obs.</td><td>1023</td><td>1023</td><td>1023</td><td>1023</td><td>685</td><td>685</td></tr>
+        <tr><td>Number of Countries</td><td>147</td><td>147</td><td>147</td><td>147</td><td>94</td><td>94</td></tr>
+        <tr><td>R-Squared</td><td>0.403</td><td>0.403</td><td>0.403</td><td>0.333</td><td>0.006</td><td>0.022</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">*** Significant at the 1% level (p ≤ 0.01), ** Significant at the 5% level (p ≤ 0.05), * Significant at the 10% level (p ≤ 0.10)</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 3: Summarized Description of Variables in the Data Set <span class="cap-fn">[<a href="#fn8" id="fnref8">8</a>]</span></caption>
+      <thead>
+        <tr><th>Variable Name in Stata (.dta File)</th><th>Variable Name</th><th>Description and Other Info</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>fhpolriguag</td><td>Augmented Freedom House Political Rights Index</td><td>This is an index created by Acemoglu, et al. (2008). It is the Freedom House Political Rights Index supplemented with related data from Kenneth A. Bollen (1990, 2001) for certain years. This index is also supplemented with data from the Polity IV dataset and the Polity's Democracy and Autocracy indices (see Monty G. Marshall and Keith Jaggers 2004). The indices are transformed to be between 0 and 1 with one being the most democratic.</td></tr>
+        <tr><td>lrgdpch</td><td>Log Real GDP per capita</td><td>The GDP per capita is in purchasing power parity values are from Alan Heston, Robert Summers, and Bettina Atten (2002) who worked on the original Penn World Table database.</td></tr>
+        <tr><td>lrgdpch2</td><td>Log Real GDP per capita squared</td><td>Squared value of log real GDP per capita.</td></tr>
+        <tr><td>lpop</td><td>Log of Total Population in Thousands</td><td>This is the natural logarithm of total population in thousands from World Bank data (2002)</td></tr>
+        <tr><td>education</td><td>Average Schooling Years</td><td>Average total years of schooling in the population age 25 and over. Data for 1960, 1965, 1995 from Barro and Lee. Included are the average years of primary schooling in the population age 25 and over in specifications that include the same covariates as Barro (1999).</td></tr>
+        <tr><td>Age: age_midage, age_veryyoung, age_old, age_veryold</td><td>Percent of Population age 30-45, 0-15, 15-30, 45-60, 60-, respectively</td><td>Data for 1950, 1955,…, 2,000 from United Nations Population Division (2002). These variables are median age of the population and fraction of the population in five different age ranges: 0 to 15, 15 to 30, 30 to 45, 45 to 60, and 60 and above.</td></tr>
+        <tr><td>country</td><td>Country Name</td><td>A sample of 147 countries was used in this report.</td></tr>
+        <tr><td>year</td><td>Year of Observation</td><td>The sample period is 1960 to 2000, and each observation corresponds to 5 year intervals.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 4: Regressions of Lagged Log Real GDP per Capita on Augmented Freedom House Political Rights Index – Extended Specifications of Income Squared</caption>
+      <thead>
+        <tr><th></th><th>(7)</th><th>(8)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lag of Log Real GDP per capita</td><td>-0.160 (0.414)<br>-0.834, 0.806</td><td>-0.146 (0.287)<br>-0.713, 0.421</td></tr>
+        <tr><td>Lag of Log Real GDP per capita Squared</td><td>0.002 (0.026)<br>-0.049, 0.053</td><td>0.013 (0.018)<br>-0.021, 0.048</td></tr>
+        <tr><td>Age group: Very Young</td><td>2.631*** (0.947)<br>0.750, 4.511</td><td>2.189*** (0.789)<br>0.629, 3.749</td></tr>
+        <tr><td>Age group: Young</td><td>2.124** (1.033)<br>0.074, 4.175</td><td>2.137*** (0.785)<br>0.586, 3.688</td></tr>
+        <tr><td>Age group: Old</td><td>3.085** (1.543)<br>0.021, 6.149</td><td>1.655 (1.286)<br>-0.888, 4.198</td></tr>
+        <tr><td>Age group: Very Old</td><td>3.454* (1.761)<br>-0.043, 6.951</td><td>3.864*** (1.366)<br>1.164, 6.564</td></tr>
+        <tr><td>Education</td><td>-0.004 (0.022)<br>-0.047, 0.040</td><td>—</td></tr>
+        <tr><td>Log Population</td><td>-0.101 (0.137)<br>-0.372, 0.171</td><td>—</td></tr>
+        <tr><td>F-stat: Year Fixed Effects</td><td>6.40*** (0.000)</td><td>8.24*** (0.000)</td></tr>
+        <tr><td>F-stat: Age Controls</td><td>2.20* (0.076)</td><td>2.53** (0.043)</td></tr>
+        <tr><td>F-stat: Demographic Controls</td><td>0.31 (0.734)</td><td>—</td></tr>
+        <tr><td>Year Fixed Effects</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Country Fixed Effects</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Clustered Standard Err.</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Number of Obs.</td><td>685</td><td>994</td></tr>
+        <tr><td>Number of Countries</td><td>94</td><td>141</td></tr>
+        <tr><td>R-Squared</td><td>0.023</td><td>0.407</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">*** Significant at the 1% level (p ≤ 0.01), ** Significant at the 5% level (p ≤ 0.05), * Significant at the 10% level (p ≤ 0.10)</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 5: Correlations Between Independent Variables for Multiple Linear Regressions</caption>
+      <thead>
+        <tr><th>Independent Variable</th><th>Log Real GDP per capita</th><th>Age: Very Young</th><th>Age: Young</th><th>Age: Old</th><th>Age: Very Old</th><th>Education</th><th>Log Population</th><th>Year</th><th>Country</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Log Real GDP per capita</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Age: Very Young</td><td>-0.827</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Age: Young</td><td>-0.341</td><td>0.431</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Age: Old</td><td>0.754</td><td>-0.931</td><td>-0.657</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Age: Very Old</td><td>0.791</td><td>-0.935</td><td>-0.632</td><td>0.931</td><td>1.000</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Education</td><td>0.848</td><td>-0.824</td><td>-0.312</td><td>0.736</td><td>0.777</td><td>1.000</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Log Population</td><td>0.013</td><td>-0.136</td><td>0.011</td><td>0.125</td><td>0.059</td><td>0.056</td><td>1.000</td><td>—</td><td>—</td></tr>
+        <tr><td>Year</td><td>0.151</td><td>-0.191</td><td>0.297</td><td>-0.028</td><td>0.101</td><td>0.262</td><td>0.125</td><td>1.000</td><td>—</td></tr>
+        <tr><td>Country</td><td>-0.182</td><td>0.241</td><td>0.135</td><td>-0.235</td><td>-0.248</td><td>-0.183</td><td>0.001</td><td>-0.010</td><td>1.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 6: Omitted Variable Bias from Multiple Linear Regression <span class="cap-fn">[<a href="#fn9" id="fnref9">9</a>]</span></caption>
+      <thead>
+        <tr><th>Independent Variable</th><th>Correlation with Log Real GDP per capita</th><th>Regression Coefficient Sign (See Table 2)</th><th>Bias Towards Log Real GDP per capita</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Age: Very Young</td><td>-0.827</td><td>Positive</td><td>Negative</td></tr>
+        <tr><td>Age: Young</td><td>-0.341</td><td>Positive</td><td>Negative</td></tr>
+        <tr><td>Age: Old</td><td>0.754</td><td>Positive</td><td>Positive</td></tr>
+        <tr><td>Age: Very Old</td><td>0.791</td><td>Positive</td><td>Positive</td></tr>
+        <tr><td>Education</td><td>0.848</td><td>Negative</td><td>Negative</td></tr>
+        <tr><td>Log Population</td><td>0.013</td><td>Negative</td><td>Negative</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

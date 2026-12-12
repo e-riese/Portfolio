@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelling COVID-19 Herd Immunity - Multivariate Regression &amp; Diminishing Returns</title>
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --border: #d1dbe8;
+    --accent: #0d9488;
+    --accent2: #0284c7;
+    --muted: #94a3b8;
+    --text: #0f172a;
+    --text-dim: #475569;
+    --radius: 10px;
+  }
+  body.dark {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --border: #1e2330;
+    --accent: #6ee7b7;
+    --accent2: #38bdf8;
+    --muted: #4b5568;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+  }
+  body { transition: background .2s ease, color .2s ease; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+  header.doc-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .doc-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 10px;
+    line-height: 1.3;
+  }
+  .doc-meta {
+    font-size: .92rem;
+    color: var(--text-dim);
+  }
+  .doc-meta span + span::before {
+    content: '·';
+    margin: 0 8px;
+    color: var(--muted);
+  }
+  .abstract-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 28px 0 8px;
+  }
+  .abstract-label {
+    font-size: .78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .abstract-box p {
+    margin: 0;
+    font-size: .9rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 44px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h2:first-of-type { margin-top: 0; }
+  h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 12px;
+  }
+  p {
+    font-size: .96rem;
+    color: var(--text-dim);
+    margin: 0 0 16px;
+    text-align: justify;
+  }
+  sup.fn {
+    font-size: .72rem;
+    margin-left: 1px;
+  }
+  sup.fn a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  sup.fn a:hover { text-decoration: underline; }
+
+  figure {
+    margin: 24px 0;
+    text-align: center;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+  }
+  figcaption {
+    font-size: .84rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  figcaption .fig-label {
+    font-weight: 700;
+    font-style: normal;
+    color: var(--text);
+  }
+  .fig-note {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 18px 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 480px;
+    font-size: .82rem;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--text);
+    padding: 4px 0 10px;
+  }
+  caption .cap-fn { font-weight: 400; font-size: .8rem; }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+    color: var(--text-dim);
+  }
+  th {
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  tr:last-child td { border-bottom: none; }
+  .table-note {
+    font-size: .78rem;
+    color: var(--muted);
+    font-style: italic;
+    margin: 8px 0 28px;
+  }
+
+  .references p {
+    text-align: left;
+    font-size: .88rem;
+    margin-bottom: 12px;
+  }
+
+  ol.footnotes {
+    font-size: .82rem;
+    color: var(--text-dim);
+    padding-left: 20px;
+  }
+  ol.footnotes li { margin-bottom: 10px; }
+  ol.footnotes a.fn-back { color: var(--accent2); text-decoration: none; margin-left: 4px; }
+
+  .subhead-note {
+    font-size: .84rem;
+    color: var(--muted);
+    font-style: italic;
+    margin: -6px 0 16px;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 32px 16px 60px; }
+    .doc-title { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<script>
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+  }
+</script>
+<div class="page">
+
+  <header class="doc-header">
+    <div class="doc-title">Determining the Required Vaccination Coverage in Israel for the Pfizer-BioNTech Vaccine to Achieve Herd Immunity from COVID-19</div>
+    <div class="doc-meta">
+      <span>Elizabeth Riese · Winter 2021</span>
+    </div>
+  </header>
+
+  <div class="abstract-box">
+    <div class="abstract-label">Abstract</div>
+    <p>
+      Regression analysis is performed on Israel's government Pfizer-BioNTech COVID-19 vaccinations data to
+      identify when herd immunity is produced in the vaccination process. This is done empirically by analyzing
+      the relationship between the vaccinated population to the number of COVID-19 cases with econometric
+      tools. Simple linear regression, multiple linear regressions and quadratic models are used to determine
+      what percentage of the population need be vaccinated to achieve herd immunity. An estimate for this level
+      of vaccination percentage was made. Limitations are discussed, including other medical factors that may
+      vary the vaccine's effectiveness. It is concluded that Israel is well on its way to achieving herd
+      immunity, demonstrated by the model created in this paper and further data on the vaccination process in
+      Israel.
+    </p>
+  </div>
+
+  <h2>Introduction</h2>
+  <p>
+    Israel has vastly surpassed other countries in the number of vaccine doses administered per 100 people
+    from December 2020 to January 2021 for the COVID-19 disease (Ritchie, Hannah, et al.). Medical data
+    gathered from these mass vaccination procedures is intended to be used by Pfizer-BioNTech to investigate
+    the effectiveness of its vaccine on the population and to determine if a herd immunity effect occurs after
+    reaching a certain percentage of vaccination coverage (Israeli Ministry of Health). With a gradual reduced
+    spread of the virus due to increased immunity, the future vaccines will over time have lesser additional
+    benefit, since the number of cases will not change as significantly for each new vaccination. Vaccinations
+    in this sense can be modelled as an economic commodity which possesses an externality benefit of decreasing
+    returns. This economic model, in conjunction with regression analysis, makes it possible to identify at
+    which point in the vaccination process is herd immunity achieved.
+  </p>
+
+  <h2>The Context and Data <sup class="fn">[<a href="#fn1" id="fnref1">1</a>]</sup></h2>
+  <p>
+    The Israeli government data is panel data consisting of repeated observations on the same age groups over
+    time. Data measurements were taken at weekly intervals from August 30<sup>th</sup> 2020 to January 24<sup>th</sup>
+    2021 with 22 people observed in each age group. The weekly COVID-19 cases per million people is used as a
+    measure of the disease's spread, with its natural logarithm being the dependent variable of this study. The
+    percentage of the population vaccinated with the first dose of Pfizer-BioNTech vaccine two weeks prior to the
+    date recorded, is the first independent variable analyzed in this study. This two-week adjusted lag accounts
+    for the time it takes for the immunity effects of the vaccines to exhibit themselves. The mean of COVID-19
+    cases over this time frame is 2598.15 cases per million people with a standard deviation of 2065.76. The
+    mean of the lagged vaccinated population is 4.43% with a standard deviation of 15.22%. The population of
+    Israel is approximately 9.3 million people as of December 2020 (United Nations, DESA, Population Division).
+    Hence approximately 411,990 people have been vaccinated, and 24,162.80 cases per million people occur on
+    average each week.
+    <sup class="fn">[<a href="#fn2" id="fnref2">2</a>]</sup>
+  </p>
+
+  <h2>Regression Analysis</h2>
+
+  <h3>3.1 Simple Linear Regression</h3>
+  <p>
+    Equation 1 is the simple linear regression model for the percent of population who were vaccinated with the
+    first dose two-weeks prior (lagvacc_per), regressed on the natural logarithm of weekly COVID-19 cases per
+    million people (cases_log). 'n' is the number of observations and 'R<sup>2</sup>' is the adjusted R-squared value.
+  </p>
+
+  <figure>
+    <img src="images/image8.png" alt="Equation 1 — simple linear regression model">
+    <figcaption><span class="fig-label">Equation 1</span> — Simple linear regression model of cases_log on lagvacc_per</figcaption>
+  </figure>
+
+  <p>
+    This model predicts that for every one percentage increase in the population who received their first dose
+    vaccination two weeks prior, there is a 0.45% increase in the number of weekly COVID-19 cases per million
+    people. This is equivalent to 4,500 new cases weekly <sup class="fn">[<a href="#fn3" id="fnref3">3</a>]</sup>,
+    which is greater than the mean number of weekly cases so far.
+    <sup class="fn">[<a href="#fn4" id="fnref4">4</a>]</sup>
+    For an effective vaccine, this seems like an unlikely result since it would be expected for infection to
+    decrease with vaccination. This is a strong indication that there might be something incorrect with the
+    model or other independent variables may be needed. The intercept in literal terms is representative of the
+    natural logarithm of number of weekly COVID-19 cases per million people given no vaccinations. The model
+    predicts zero vaccinations corresponds to 1510.20 weekly COVID-19 cases per million people
+    <sup class="fn">[<a href="#fn5" id="fnref5">5</a>]</sup>. This value is lower than the mean weekly cases
+    calculated, which once again isn't what is to be expected.
+    <sup class="fn">[<a href="#fn6" id="fnref6">6</a>]</sup>
+    The intercept's literal value realistically may not be representative of the true number of cases observed
+    without vaccines. Viruses generally spread exponentially when there is no intervention, so it is unlikely
+    that the case count would be constant over time. Yet it could represent the expected cases if current
+    effective intervention of the Israeli people is reducing the exponential spread of the virus e.g. using
+    masks, social distancing etc.
+  </p>
+
+  <p>
+    This regression is used to construct a hypothesis test to determine if the vaccinations affect infection
+    cases to begin with. This is a significant relationship to establish before investigating further into
+    which specific level of vaccinations cause herd immunity. The null hypothesis is that the effect of
+    vaccination on COVID-19 infections is zero, while the alternative hypothesis is that the effect is not
+    zero. This statistically corresponds to the slope of the regression equaling zero, or not, respectively.
+    The p-value for this test was 0.38 which is not significant even at the 10% level.
+    <sup class="fn">[<a href="#fn7" id="fnref7">7</a>]</sup>
+    This results in failure to reject the null hypothesis, but not accepting it either, so it cannot be
+    determined if the vaccines affect cases by this model. The R-squared value of -0.00012 implies that nearly
+    zero of the number of cases is explained by the vaccines.
+  </p>
+
+  <p>
+    Quite a number of the Gauss-Markov assumptions for simple linear regression assumptions do not hold.
+    SLR.1 <sup class="fn">[<a href="#fn8" id="fnref8">8</a>]</sup> requires the two variables being regressed
+    in the population model be linearly related. A scatterplot (Figure 1) of the log of weekly cases and the
+    vaccination percentage shows majority points being clustered at zero. The data extends a few months before
+    the vaccine distribution which began in December. This creates a disproportionate amount of zero values.
+    Onwards from this cluster, there is semblance of a downward sloping linear relationship, with two possible
+    outliers at the 10% and 20% lag vaccination percent. They have significantly lower COVID-19 cases than the
+    rest of the data. SLR.1 does not appear to hold. However, it seems that if the majority of the zero
+    clustered data were removed i.e., only take data from December 2020 onwards, the scatter plot would be
+    linear enough that it would. SLR.2 requires that the samples from that data are randomized. The data
+    gathered by the Israeli government is not entirely random. The data was designed with controls to evenly
+    represent different age groups and areas of the Israeli population. 22 people were chosen for each age
+    group, but chosen at random for each respective group (Israeli Ministry of Health); so overall the
+    assumption holds. SLR.3 verifies that sample outcomes on the explanatory variable are not all the same
+    value. Observing the value range of the vaccination lag cases (Table 1), clearly this assumption also
+    holds. SLR.4 checks the zero-conditional mean assumption, and SLR.5 refers to homoscedasticity of the
+    vaccination lag. Both assumptions are verified using a residuals versus fit plot (Figure 2), which is not
+    a null plot in this instance. Thus we can conclude that these two assumptions do not hold. The points lack
+    constant variation around the zero line, and closely resemble the shape of the Figure 1 scatter plot. With
+    SLR.1, SLR.4 and SLR.5 not holding, it is not appropriate to use linear regression analysis for this set
+    of data. This would explain the unexpected positive coefficient and lack of statistical significance found
+    in the regression model. This also may indicate there are possible lurking variables that must be taken
+    into consideration also when analyzing this data.
+  </p>
+
+  <h3>3.2 Multiple Linear Regression <sup class="fn">[<a href="#fn9" id="fnref9">9</a>]</sup></h3>
+  <p>
+    The nature of medical science is complex, since there are many possible confounding factors such as
+    genetics, age, lifestyle etc. In this case timeframes also play a key role in understanding the effects of
+    the vaccines. Their effects are not immediate and tend to take two weeks to exhibit themselves. By
+    including these factors in a new multilinear regression model, a more accurate depiction of the vaccine's
+    effect can be constructed. Additional control variables of age and weekly time frame produced negative
+    coefficients. This is consistent with the realistic context of the study, as we expect an increase in
+    vaccinations to decrease the number of cases. In this new model almost all the results are statistically
+    significant at the 1% level. Only the square of lag vaccination is significant at the 5% level, and none
+    of the age group 20-29 estimations are statistically significant. The standard error for the lag
+    vaccination coefficient is also significantly reduced, and the R-squared is much closer to one implying
+    almost all of the variance of the cases is explained by the independent variables.
+  </p>
+
+  <p>
+    When considering the nature of age and timeframe in the context and data, it is understandable how these
+    variables manipulated the results so considerably. Natural immunity changes with age. Elderly people in
+    particular are more susceptible to the virus and experience aggravated symptoms, which is why Israel has
+    been prioritizing this age group's vaccination over others (Israeli Ministry of Health). This too would
+    correspond to why the magnitude of the 80 or older age group coefficient is largest, with the coefficients
+    tending to decrease as the ages get lower. If more people in the 80 or older group are being vaccinated
+    than others, it makes sense that the decrease in cases is larger than that of the base group of age 0-14.
+    Timeframe is also important in this particular dataset because vaccines were only administered in December
+    2020 which accounts for only the last two months of the six included in the data set. Prior to that, all
+    vaccine data was zero which accounts for the large data cluster seen in Figure 1. By adjusting for these
+    two lurking variables the new models appear a much more appropriate fit than the simple linear regression
+    overall.
+  </p>
+
+  <p>
+    These lurking variables are also related to the omitted variable bias of the model. The correlation
+    between each independent variable for regression 2 is positive (see Table 4). The coefficients for age are
+    negative, and for the squared vaccination percentage they are positive (see Table 2). This means the
+    squared vaccination variable has a positive bias on vaccination percentage, and that age has a negative
+    bias on vaccination (see Table 4). This is coherent with the regression results. Notice the addition of
+    the age variable in regression 2 decreases the of lagged vaccination coefficient, but the addition of the
+    squared lagged vaccination variable in regression 3 increases it (see Table 2).
+  </p>
+
+  <p>
+    In the third regression, the coefficient of the vaccination lag is negative, yet the coefficient for the
+    vaccination lag squared is positive and both are statistically significant at the 5% level. This literally
+    suggests that at low percentages of vaccinations, an additional vaccination would decrease the cases. Yet,
+    the positive squared coefficient suggests that the effect must eventually be reversed. The number of cases
+    could instead be modelled as a quadratic function of vaccinations. The semi-elasticity of cases with
+    respect to the vaccination percentage would decrease as vaccination percentage increased, then reach a
+    minimum point, and then the reverse would occur.
+    <sup class="fn">[<a href="#fn10" id="fnref10">10</a>]</sup>
+    This mathematically corresponds to the negative gradient before the minimum point and positive gradient
+    after of a convex quadratic curve. This minimum point must then represent the key vaccination percentage
+    at which herd-immunity begins i.e., where the returns of each vaccine percentage begin to diminish. The
+    minimum percentage of 1<sup>st</sup> dose vaccinated population with a two-week lag was calculated to be
+    69.1% (see calculation in Figure 3). This model thus predicts that herd immunity is achieved, by our
+    economic definition of diminishing returns, when at the 69.1% level of vaccination in the population. This
+    is equivalent to 6.4 million people in Israel.
+    <sup class="fn">[<a href="#fn11" id="fnref11">11</a>]</sup>
+  </p>
+
+  <p>
+    The Gauss-Markov assumptions for multiple linear regression correspond almost exactly to those of simple
+    linear regression <sup class="fn">[<a href="#fn12" id="fnref12">12</a>]</sup>. Considering the same data
+    set is used, the only assumptions left to verify to justify the use of the multiple linear regression
+    model is that of SLR.4 and SLR.5. The residual versus fit plots of these regressions appear quite evenly
+    dispersed around the zero line, and lacking any clear patterns, which suggest a null plot (Figures 4, 5 and
+    6). The SLR.4 and SLR.5 assumptions would hold in these instances, unlike the simple linear regression
+    model. Accounting for age and time in the new models most likely adjusted the large data cluster at zero
+    seen in the simple linear regression scatter plot. It is thus appropriate to use a multiple linear
+    regression model on this particular data.
+  </p>
+
+  <h2>Limitations of Results</h2>
+  <p>
+    Regressions identify correlations between variables and predict outcomes, but do not explain how and why
+    things happen. To say this study provides conclusive evidence for a causal relationship would be an
+    incorrect interpretation of the information which regressions provide. Vaccines have been thoroughly
+    researched and studied over centuries such that the scientific community has accepted the causal
+    relationship between them and virus immunity. The Pfizer-BioNTech vaccine however is new, as is COVID-19.
+    So, although this study and this regression cannot confirm a causal relationship, it would not be
+    unreasonable to suggest that the vaccine is what is causing the reduction in cases. Further studies
+    accounting for other lurking variables over longer periods would be necessary to absolutely determine if
+    this were the case. With the data only coming from Israel, it could be that people of other countries may
+    not respond to the vaccine in the exact same way due to genetic factors. Furthermore, the vaccine may
+    become ineffective to mutated strains, or some people may have severe allergies to the vaccine. Lifestyle
+    choices may also affect the vaccines effectiveness, such as smoking. COVID-19 is known to critically
+    damage the respiratory system, so smokers may find that the vaccine may not exhibit itself with the same
+    effectiveness as for non-smokers. Wealth would also affect who receives the vaccine, as those well-off
+    tend to have superior social determinants of health overall in the long term. As a final point, this data
+    relies on information given only the first dose, when it generally takes multiple doses for full immunity
+    to be ascertained. The effects of multiple dosages versus just the first would be an interesting point of
+    further study.
+  </p>
+
+  <h2>Conclusion</h2>
+  <p>
+    The percentage of two-week lag in first vaccination dose of the Pfizer-BioNTech vaccine was modelled as a
+    commodity experiencing diminishing returns. It was analyzed with multiple linear regression models using
+    further pertinent independent variables confirmed by analyzing their omitted variable bias. This resulted
+    in the level of herd immunity being identified as 69.1% of the population; equivalent to approximately 6.4
+    million people of Israel's 9.3 million. According to most recent data (Mathieu and Ritchie)
+    <sup class="fn">[<a href="#fn13" id="fnref13">13</a>]</sup>, as of February 19<sup>th</sup> 2021, 49.11% of
+    the population has been vaccinated, or equivalently 4.5 million people. If this model is accurate then
+    Israel is 70% complete with the process of achieving herd immunity and is much ahead of the curve compared
+    to other nations. <sup class="fn">[<a href="#fn14" id="fnref14">14</a>]</sup> With that momentum it would
+    appear that herd immunity is likely to be achieved in 2021.
+  </p>
+
+  <h2>References</h2>
+  <div class="references">
+    <p>Israeli Ministry of Health (2020). "REAL-WORLD EPIDEMIOLOGICAL EVIDENCE COLLABORATION AGREEMENT.", govextra.gov.il/media/30806/11221-moh-pfizer-collaboration-agreement-redacted.pdf. Accessed 15 Feb. 2021.</p>
+    <p>Mathieu, Edouard, and Hannah Ritchie. "Vaccinations and the Impact of COVID-19 – Our Continuously-Updated Data for Israel." <em>Our World in Data</em>, Our World in Data, 19 Feb. 2021, ourworldindata.org/vaccination-israel-impact. Accessed 21 Feb. 2021.</p>
+    <p>Ritchie, Hannah, et al. "'Coronavirus (COVID-19) Vaccinations.'" <em>Our World in Data</em>, 17 Feb. 2021. <em>Our World in Data COVID-19 Dataset</em>. ourworldindata.org/covid-vaccinations.</p>
+    <p>United Nations, DESA, Population Division. "World Population Prospects 2019." <em>Department of Economic and Social Affairs Population Dynamics</em>, United Nations, 2019, population.un.org/wpp/Graphs/Probabilistic/POP/TOT/376. Accessed 20 Feb. 2021.</p>
+    <p>Wooldridge, Jeffrey M. <em>Introductory Econometrics: A Modern Approach.</em> 7th ed., S.L., Cengage Learning, 2020, p. 57, p. 85, p.013, p. 189.</p>
+  </div>
+
+  <h2>Footnotes</h2>
+  <ol class="footnotes">
+    <li id="fn1">Table 1 summarizes the statistical descriptions of the data, such as: the mean, standard deviation, frequency and maximum &amp; minimum values of the different variables. Table 3 gives a short description of all the variables used as a quick reference throughout, with specific subgroups of categorical data listed. These tables should be referred to throughout this section. <a class="fn-back" href="#fnref1">↩</a></li>
+    <li id="fn2">9.3 million x 0.0443 = 4119,90 and 9.3 x 2598.15 = 24,162.80. <a class="fn-back" href="#fnref2">↩</a></li>
+    <li id="fn3">1,000,000 × 0.0045 = 4,500 <a class="fn-back" href="#fnref3">↩</a></li>
+    <li id="fn4">Mean value is 2598.15 cases; see Table 1 <a class="fn-back" href="#fnref4">↩</a></li>
+    <li id="fn5">e<sup>7.32</sup> = 1510.20 <a class="fn-back" href="#fnref5">↩</a></li>
+    <li id="fn6">See footnote 4 <a class="fn-back" href="#fnref6">↩</a></li>
+    <li id="fn7">Can also see Table 2 where regression coefficient is not marked as significant on any of the levels listed. <a class="fn-back" href="#fnref7">↩</a></li>
+    <li id="fn8">The following abbreviations are from the following textbook section on Gauss-Markov assumptions for simple linear regression; (Wooldridge, p57) <a class="fn-back" href="#fnref8">↩</a></li>
+    <li id="fn9">All multiple linear regression values referred to in this subsection can be found in Table 2 which is essentially a companion to this subsection. Other pertinent values, tables, figures are individually specified. <a class="fn-back" href="#fnref9">↩</a></li>
+    <li id="fn10">The reverse being that the semi-elasticity of cases with respect to the vaccination percentage would increase as vaccination percentage increased. <a class="fn-back" href="#fnref10">↩</a></li>
+    <li id="fn11">9.3 million × 0.691 = 6.4 million <a class="fn-back" href="#fnref11">↩</a></li>
+    <li id="fn12">The Gauss-Markov assumptions for multiple linear regression are from textbook; (Wooldridge, p103) <a class="fn-back" href="#fnref12">↩</a></li>
+    <li id="fn13">Direct link here and full citation in References: <a href="https://ourworldindata.org/vaccination-israel-impact" target="_blank" rel="noopener">ourworldindata.org/vaccination-israel-impact</a> <a class="fn-back" href="#fnref13">↩</a></li>
+    <li id="fn14">4.5 million represents 70% of 6.4 million <a class="fn-back" href="#fnref14">↩</a></li>
+    <li id="fn15">See Table 3 for description of variables. <a class="fn-back" href="#fnref15">↩</a></li>
+    <li id="fn16">See Table 3 for description of variables. Source data from Israeli Government website: <a href="https://data.gov.il/dataset/covid-19" target="_blank" rel="noopener">data.gov.il/dataset/covid-19</a> <a class="fn-back" href="#fnref16">↩</a></li>
+  </ol>
+
+  <h2>Tables and Figures</h2>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 1: Descriptive Statistics for Variables Used in Analysis <span class="cap-fn">[<a href="#fn15" id="fnref15">15</a>]</span></caption>
+      <thead>
+        <tr><th>Variable Name</th><th>Mean</th><th>Std. Dev.</th><th>Minimum</th><th>Maximum</th><th>Frequency</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Weekly COVID-19 Cases (per million people)</td><td>2598.15</td><td>2065.76</td><td>262.27</td><td>9049.65</td><td>—</td></tr>
+        <tr><td>Natural Log of Weekly COVID-19 Cases (per million people)</td><td>7.34</td><td>1.10</td><td>4.69</td><td>9.66</td><td>—</td></tr>
+        <tr><td>Lag Vaccination (%)</td><td>4.43</td><td>15.22</td><td>0</td><td>86.49</td><td>—</td></tr>
+        <tr><td>Lag Vaccination (%) Squared</td><td>250.36</td><td>1094.51</td><td>0</td><td>7480.19</td><td>—</td></tr>
+        <tr><td>Age</td><td>—</td><td>—</td><td>0–14</td><td>80+</td><td>22 per age group</td></tr>
+        <tr><td>Lag Vaccination: (0%)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>166</td></tr>
+        <tr><td>Lag Vaccination: (0%–10%)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>12</td></tr>
+        <tr><td>Lag Vaccination: (10%–20%)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>7</td></tr>
+        <tr><td>Lag Vaccination: (20%–100%)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>13</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 2: Regression Analysis of Log COVID-19 Infection Cases and Vaccination <span class="cap-fn">[<a href="#fn16" id="fnref16">16</a>]</span></caption>
+      <thead>
+        <tr><th></th><th>Regression 1</th><th>Regression 2</th><th>Regression 3</th><th>Regression 4</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lag Vaccination (%)</td><td>0.0045 (0.0052)</td><td>-0.0058*** (0.0010)</td><td>-0.0134*** (0.0037)</td><td>—</td></tr>
+        <tr><td>Lag Vaccination (%) Squared</td><td>—</td><td>—</td><td>0.000097** (0.000045)</td><td>—</td></tr>
+        <tr><td>Lag Vaccination: (0%–10%)</td><td>—</td><td>—</td><td>—</td><td>-0.455*** (0.087)</td></tr>
+        <tr><td>Lag Vaccination: (10%–20%)</td><td>—</td><td>—</td><td>—</td><td>-0.543*** (0.093)</td></tr>
+        <tr><td>Lag Vaccination: (20%–100%)</td><td>—</td><td>—</td><td>—</td><td>-0.676*** (0.087)</td></tr>
+        <tr><td>Age: 15–19</td><td>—</td><td>-0.440*** (0.044)</td><td>-0.440*** (0.044)</td><td>-0.359*** (0.044)</td></tr>
+        <tr><td>Age: 20–29</td><td>—</td><td>-0.030 (0.044)</td><td>-0.023 (0.044)</td><td>0.047 (0.044)</td></tr>
+        <tr><td>Age: 30–39</td><td>—</td><td>-0.302*** (0.044)</td><td>-0.292*** (0.044)</td><td>-0.221*** (0.044)</td></tr>
+        <tr><td>Age: 40–49</td><td>—</td><td>-0.398*** (0.044)</td><td>-0.383*** (0.044)</td><td>-0.307*** (0.043)</td></tr>
+        <tr><td>Age: 50–59</td><td>—</td><td>-0.656*** (0.044)</td><td>-0.636*** (0.045)</td><td>-0.575*** (0.043)</td></tr>
+        <tr><td>Age: 60–69</td><td>—</td><td>-1.015*** (0.045)</td><td>-0.998*** (0.045)</td><td>-0.948*** (0.044)</td></tr>
+        <tr><td>Age: 70–79</td><td>—</td><td>-1.659*** (0.45)</td><td>-1.653*** (0.045)</td><td>-1.607*** (0.044)</td></tr>
+        <tr><td>Age: 80+</td><td>—</td><td>-2.042*** (0.045)</td><td>-2.032*** (0.045)</td><td>-1.983*** (0.044)</td></tr>
+        <tr><td>Year-Week Dummies</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Adjusted R-Squared</td><td>-0.0012</td><td>0.9827</td><td>0.9831</td><td>0.9849</td></tr>
+        <tr><td>N</td><td>198</td><td>198</td><td>198</td><td>198</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">*** Significant at the 1% level (p ≤ 0.01), ** Significant at the 5% level (p ≤ 0.05), * Significant at the 10% level (p ≤ 0.10)</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 3: Description of Variables in the Data Set</caption>
+      <thead>
+        <tr><th>Variable Name in Stata (.dta) File</th><th>Variable Name in Table 1 &amp; Table 2</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>dateWKbegin</td><td>Date Week Began</td><td>Exact beginning date the data was gathered, with the day, month and year</td></tr>
+        <tr><td>week</td><td>Year-Week Dummies</td><td>The week's number in the year out of 52, with year then week number</td></tr>
+        <tr><td>age</td><td>Age</td><td>Ages sorted into 9 groups; 0-14, 15-19, 20-29, 30-39, 40-49, 50-59, 60-69, 70-79, 80+. Ages 0-14 used as base group for dummy variable of age.</td></tr>
+        <tr><td>cases_rate</td><td>Weekly COVID-19 Cases (per million people)</td><td>Number of people who tested positive for COVID-19 per million people each week</td></tr>
+        <tr><td>cases_log</td><td>Natural Log of Weekly COVID-19 Cases (per million people)</td><td>Natural log of 'Weekly COVID-19 Cases (per million people)' variable</td></tr>
+        <tr><td>lagvacc_per</td><td>Lag Vaccination (%)</td><td>The percent of 1st dose vaccinations with a two-week lag taken into consideration. It takes up to two weeks for the vaccine's immunity to take effect in the body. These vaccinated numbers are essentially from two weeks before but are adjusted to correspond to measured COVID-19 cases two weeks ahead to adjust for this delay in the effects of the vaccine.</td></tr>
+        <tr><td>lagvacc_per2</td><td>Lag Vaccination (%) Squared</td><td>The 'Lag Vaccination (%)' variable squared</td></tr>
+        <tr><td>lagvacc_0</td><td>Lag Vaccination: (0%)</td><td>A dummy variable which shows if, at each week, the percentage of the population vaccinated two weeks before is at a 0% level.</td></tr>
+        <tr><td>lagvacc_0_10</td><td>Lag Vaccination: (0%-10%)</td><td>A dummy variable which shows if, at each week, the percentage of the population vaccinated two weeks before is at a 0%-10% level.</td></tr>
+        <tr><td>lagvacc_10_20</td><td>Lag Vaccination: (10%-20%)</td><td>A dummy variable which shows if, at each week, the percentage of the population vaccinated two weeks before is at a 10%-20% level.</td></tr>
+        <tr><td>lagvacc_20_100</td><td>Lag Vaccination: (20%-100%)</td><td>A dummy variable which shows if, at each week, the percentage of the population vaccinated two weeks before is at a 20%-100% level.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">Note: The data set includes the following variables taken from sample populations of Israel during September 2020 to the end of January 2021.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 4: Correlations Between Independent Variables for Multiple Linear Regressions</caption>
+      <thead>
+        <tr><th>Independent Variable</th><th>Lag Vaccination (%)</th><th>Lag Vaccination (%) Squared</th><th>Age</th><th>Week</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lag Vaccination (%)</td><td>1.000</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Lag Vaccination (%) Squared</td><td>0.964</td><td>1.000</td><td>—</td><td>—</td></tr>
+        <tr><td>Age</td><td>0.258</td><td>0.250</td><td>1.000</td><td>—</td></tr>
+        <tr><td>Week</td><td>0.439</td><td>0.352</td><td>0.000</td><td>1.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 5: Omitted Variable Bias Type from Independent Variables from Multiple Linear Regression</caption>
+      <thead>
+        <tr><th>Independent Variable</th><th>Correlation with Lag Vaccination (%)</th><th>Regression Coefficient Sign (See Table 2)</th><th>Bias Towards Lag Vaccination %</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lag Vaccination (%) Squared</td><td>0.964</td><td>Positive in Regression 2</td><td>Positive</td></tr>
+        <tr><td>Age</td><td>0.258</td><td>Negative for all groups in all regressions</td><td>Negative</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-note">Note: The bias of independent variable towards lag vaccination was determined by using Table 3.2 from Wooldridge's <em>Introductory Econometrics</em>, page 85 (see References). Correlation values are taken from Table 4.</p>
+
+  <figure>
+    <img src="images/image11.png" alt="Figure 1 — Scatter plot of log weekly cases against lagged vaccination percentage">
+    <figcaption><span class="fig-label">Figure 1</span> — Scatter Plot of Natural Log of Weekly Cases per Million People Against 1st Dose Vaccinated Population Percentage (%) Two Weeks Prior</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/image5.png" alt="Figure 2 — Residuals versus fit plot of simple linear regression">
+    <figcaption><span class="fig-label">Figure 2</span> — Residuals Versus Fit Plot of Simple Linear Regression – Natural Log of Weekly Cases per Million People Against 1st Dose Vaccinated Population Percentage (%) Two Weeks Prior</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/image1.png" alt="Figure 3 — Calculation of minimum point, part 1">
+    <img src="images/image6.png" alt="Figure 3 — Calculation of minimum point, part 2" style="margin-top:10px;">
+    <figcaption><span class="fig-label">Figure 3</span> — Calculation of Minimum Point of Quadratic Constructed from Multiple Linear Regression Model</figcaption>
+    <div class="fig-note">Note: Coefficient values taken from Table 2 Regressions; Equation 6.13 taken from <em>Introductory Econometrics: A Modern Approach</em> by Jeffrey M. Woolridge, p189, 7th Edition (also in References).</div>
+  </figure>
+
+  <figure>
+    <img src="images/image2.png" alt="Figure 4 — Residuals versus fit plot for Regression 2">
+    <figcaption><span class="fig-label">Figure 4</span> — Residuals Versus Fit Plot for Regression 2</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/image10.png" alt="Figure 5 — Residuals versus fit plot for Regression 3">
+    <figcaption><span class="fig-label">Figure 5</span> — Residuals Versus Fit Plot for Regression 3</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/image3.png" alt="Figure 6 — Residuals versus fit plot of Regression 4">
+    <figcaption><span class="fig-label">Figure 6</span> — Residuals Versus Fit Plot of Regression 4</figcaption>
+  </figure>
+
+</div>
+</body>
+</html>
