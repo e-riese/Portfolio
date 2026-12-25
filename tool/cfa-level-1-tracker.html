@@ -1,0 +1,97 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CFA Level I tracker</title>
+<meta name="claude:search" content="A progress tracker for the 2027 CFA Level I curriculum. Tap each of the 102 learning modules to mark it in progress or confident, and see progress by topic and a weekly pace to the exam.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14283a;--mute:#5b6e7e;--line:#d5dee5;--mid:#f2b84b;--done:#16806a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b26;--card:#172735;--ink:#e8eef3;--mute:#9db0bf;--line:#2c4152;--mid:#d99a2b;--done:#2aa88c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1b26;--card:#172735;--ink:#e8eef3;--mute:#9db0bf;--line:#2c4152;--mid:#d99a2b;--done:#2aa88c;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px}
+h1{margin:0 0 4px;font-size:30px}
+p{color:var(--mute);margin:4px 0 14px}
+select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px;cursor:pointer}
+#map{display:flex;flex-wrap:wrap;gap:3px;margin:16px 0}
+#map i{width:14px;height:14px;border-radius:2px;background:var(--line)}
+.s1{--f:var(--mid)}.s2{--f:var(--done)}
+#map i.s1,#map i.s2{background:var(--f)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+summary{padding:12px;cursor:pointer;font-weight:700}
+summary small{font-weight:400;color:var(--mute);margin-left:6px}
+.bar{display:flex;height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar b{background:var(--done)}.bar u{background:var(--mid)}
+.m{display:flex;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.m span{flex:none;width:16px;height:16px;margin-top:2px;border:2px solid var(--line);border-radius:4px}
+.m.s1 span,.m.s2 span{background:var(--f);border-color:var(--f)}
+label:has([data-c]){display:flex;gap:10px;align-items:flex-start}
+label:has([data-c]) input{flex:none;margin:4px 0 0}
+</style>
+<main>
+<h1>CFA Level I, 2027</h1>
+<p>Tap a module to cycle: not started → <b>in progress</b> (amber) → <b>confident</b> (green).</p>
+<p><label>Exam day <input type="date" id="date" style="font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px"></label></p>
+<p><label>Start time <input type="time" id="time"></label> <label>Location <input type="text" id="place" placeholder="Test centre address"></label></p>
+<p><a id="maplink" target="_blank" rel="noopener" style="color:var(--done)" hidden>Open in Google Maps</a></p>
+<iframe id="gmap" title="Map of exam location" style="width:100%;height:220px;border:0;border-radius:8px" hidden></iframe>
+<div id="clock" role="timer" style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums"></div>
+<p id="stats" aria-live="polite"></p>
+<div id="map" aria-hidden="true"></div>
+<p><label>Sort topics <select id="order"><option value="study">Study order</option><option value="most">Most progress first</option><option value="least">Least progress first</option><option value="weight">Biggest exam weight first</option></select></label></p>
+<div id="list"></div>
+<h2>Other to-dos</h2>
+<p><label><input type="checkbox" data-c="psm"> Finish one Practical Skills Module (Financial Modeling or Python Programming Fundamentals) before results release</label></p>
+<p><label><input type="checkbox" data-c="calc"> Buy an approved calculator (TI BA II Plus or HP 12C)</label></p>
+<p><label><input type="checkbox" data-c="slot"> Schedule the exam appointment (deadline 16 February 2027)</label></p>
+<p><label><input type="checkbox" data-c="visit"> Visit the exam centre beforehand so I know where it is</label></p>
+</main>
+<script>
+const T=[
+["Quantitative Methods","11–14%","Returns of Financial Assets|Types of Financial Returns|Benchmarking Returns|Time Value of Money|Statistical Characteristics of Returns|Statistical Distributions|Estimation and Hypothesis Testing|Portfolio Return and Risk|Simulation|Simple Linear Regression|Financial Data Science"],
+["Portfolio Construction","8–12%","Risk and Return: Part I|Risk and Return: Part II|Portfolio Management Overview|Portfolio Planning and Construction|Behavioral Biases|Risk Management"],
+["Financial Statement Analysis","11–14%","Introduction to FSA|Income Statements|Balance Sheets|Cash Flows I|Cash Flows II|Inventories|Long-Term Assets|Long-Term Liabilities and Equity|Income Taxes|Reporting Quality|Analysis Techniques|Statement Modeling"],
+["Corporate Finance","6–9%","Organizational Forms and Ownership|Investors and Stakeholders|Corporate Governance|Working Capital and Liquidity|Capital Investments and Allocation|Capital Structure|Business Models"],
+["Fixed Income","11–14%","Instrument Features|Cash Flows and Types|Issuance and Trading|Corporate Issuer Markets|Government Issuer Markets|Bond Prices and Yields|Fixed-Rate Yield Spreads|Floating-Rate Yield Measures|Spot, Par and Forward Curves|Interest Rate Risk and Return|Duration|Convexity|Curve-Based and Empirical Risk|Credit Risk|Government Credit Analysis|Corporate Credit Analysis|Securitization|Asset-Backed Securities|Mortgage-Backed Securities"],
+["Equities","11–14%","Equity Instrument Features|Jurisdictions, Classes and Voting|Issuance and Trading|Sources of Equity Returns|Introduction to Valuation|DCF and Growth Models|Relative Value Approaches|Forecasting in Valuation|Industry and Competitive Analysis|Company Analysis|Analyst Research Reports|CAPM and Factor Models"],
+["Derivatives","6–9%","Instruments and Markets|Forwards and Contingent Claims|Benefits, Risks and Uses|Arbitrage and Cost of Carry|Forwards Pricing|Futures Pricing|Swaps Pricing|Options Pricing|Put–Call Parity|One-Period Binomial Model"],
+["Alternative Investments","6–9%","Features and Structures|Performance and Returns|Private Equity and Debt|Real Estate and Infrastructure|Natural Resources|Hedge Funds|Digital Assets"],
+["Economics","6–9%","Firm and Market Structures|Business Cycles|Fiscal Policy|Monetary Policy|Geopolitics|International Trade|Capital Flows and FX|Exchange Rate Calculations"],
+["Ethical and Professional Standards","10–15%","Ethics and Trust|Code and Standards|I: Professionalism|II: Integrity of Capital Markets|III: Duties to Clients|IV: Duties to Employers|V: Analysis and Recommendations|VI: Conflicts of Interest|VII: Member and Candidate Duties|Applying the Code and Standards"]];
+let s={m:{},exam:"2027-05-11"};
+try{s=JSON.parse(localStorage.getItem("cfa1"))||s}catch(e){}
+const $=id=>document.getElementById(id),open=new Set;
+const save=()=>{try{localStorage.setItem("cfa1",JSON.stringify(s))}catch(e){}};
+function draw(){
+let all=[],h="";
+T.forEach(([n,w,l],i)=>{
+const ms=l.split("|"),v=ms.map((_,j)=>s.m[i+"-"+j]||0);all.push(...v);
+const pc=k=>v.filter(x=>x==k).length/v.length*100;
+h+=`<details data-i="${i}"${open.has(i)?" open":""}><summary>${n}<small>${w} · ${v.filter(x=>x==2).length}/${v.length} confident</small><div class="bar"><b style="width:${pc(2)}%"></b><u style="width:${pc(1)}%"></u></div></summary>${ms.map((m,j)=>`<button class="m s${v[j]}" data-k="${i}-${j}" aria-label="${m}: ${["not started","in progress","confident"][v[j]]}"><span></span>${j+1}. ${m}</button>`).join("")}</details>`});
+$("list").innerHTML=h;
+const mid=i=>{const [a,b]=T[i][1].match(/\d+/g).map(Number);return(a+b)/2};
+const prog=i=>{const n=T[i][2].split("|").length;let p=0;for(let j=0;j<n;j++){const x=s.m[i+"-"+j];p+=x==2?1:x==1?.001:0}return p/n};
+const by={most:(a,b)=>prog(b)-prog(a),least:(a,b)=>prog(a)-prog(b),weight:(a,b)=>mid(b)-mid(a)}[s.order];
+if(by)[...$("list").children].sort((a,b)=>by(+a.dataset.i,+b.dataset.i)).forEach(d=>$("list").append(d));
+$("map").innerHTML=all.map(x=>`<i class="s${x}"></i>`).join("");
+const c=all.filter(x=>x==2).length,left=all.length-c,wk=Math.ceil((EXAM-Date.now())/6048e5);
+$("stats").textContent=`${c} of ${all.length} confident, ${all.filter(x=>x==1).length} in progress. `+(wk>0?`${wk} weeks left: about ${Math.ceil(left/wk)} modules a week to finish by exam day.`:"Exam day is here.");
+}
+$("list").onclick=e=>{const b=e.target.closest(".m");if(!b)return;const k=b.dataset.k;s.m[k]=((s.m[k]||0)+1)%3;save();draw();document.querySelector(`[data-k="${k}"]`).focus()};
+$("list").addEventListener("toggle",e=>{const i=+e.target.dataset.i;e.target.open?open.add(i):open.delete(i)},true);
+let EXAM;
+function setExam(){EXAM=new Date((s.date||"2027-05-16")+"T"+(s.time||"00:00"));$("date").value=s.date||"2027-05-16"}
+setExam();
+$("date").onchange=e=>{if(!e.target.value)return;s.date=e.target.value;save();setExam();tick();draw()};
+function tick(){const t=Math.max(0,Math.floor((EXAM-Date.now())/1000));$("clock").textContent=`${Math.floor(t/86400)}d ${Math.floor(t/3600)%24}h ${Math.floor(t/60)%60}m ${t%60}s`}
+tick();setInterval(tick,1000);
+$("order").value=s.order||"study";$("order").onchange=e=>{s.order=e.target.value;save();draw()};
+function place(){const q=encodeURIComponent(s.place||""),a=$("maplink"),f=$("gmap");a.hidden=!q;a.href="https://www.google.com/maps/search/?api=1&query="+q;const ok=q&&!/claude/.test(location.hostname);f.hidden=!ok;if(ok)f.src="https://maps.google.com/maps?output=embed&q="+q}
+$("place").value=s.place||"";$("place").onchange=e=>{s.place=e.target.value.trim();save();place()};
+$("time").value=s.time||"";$("time").onchange=e=>{s.time=e.target.value;save();setExam();tick();draw()};
+document.querySelectorAll("[data-c]").forEach(c=>{c.checked=!!(s.c&&s.c[c.dataset.c]);c.onchange=()=>{(s.c=s.c||{})[c.dataset.c]=c.checked;save()}});
+place();
+draw();
+</script>
