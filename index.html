@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elizabeth Riese — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23429288%22/><text x=%2250%22 y=%2268%22 font-size=%2250%22 font-weight=%22bold%22 text-anchor=%22middle%22 font-family=%22Helvetica,Arial,sans-serif%22 fill=%22white%22>ER</text></svg>">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f0f4f8;
+      --surface:  #ffffff;
+      --border:   #d1dbe8;
+      --accent:   #0d9488;
+      --accent2:  #0284c7;
+      --muted:    #94a3b8;
+      --text:     #0f172a;
+      --text-dim: #475569;
+      --left-w:   33.333vw;
+      --radius:   12px;
+      font-size: 16px;
+    }
+
+    body.dark {
+      --bg:       #0d0f14;
+      --surface:  #13161e;
+      --border:   #1e2330;
+      --accent:   #6ee7b7;
+      --accent2:  #38bdf8;
+      --muted:    #4b5568;
+      --text:     #e2e8f0;
+      --text-dim: #94a3b8;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Figtree', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ══════════════════════════════════════════════
+       LEFT PANEL — scrollable, all "about me" content
+    ══════════════════════════════════════════════ */
+    .left-panel {
+      width: var(--left-w);
+      min-width: var(--left-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 28px 44px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .left-panel::-webkit-scrollbar { width: 4px; }
+    .left-panel::-webkit-scrollbar-track { background: transparent; }
+    .left-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(110,231,183,.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Photo */
+    .photo-ring {
+      width: 114px; height: 114px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      flex-shrink: 0;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .photo-ring img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover; object-position: top;
+      display: block;
+      border: 3px solid var(--surface);
+    }
+    .status-dot {
+      position: absolute; bottom: 5px; right: 5px;
+      width: 13px; height: 13px;
+      background: var(--accent); border-radius: 50%;
+      border: 2px solid var(--surface);
+      animation: pulse 2.4s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(110,231,183,.5); }
+      50%       { box-shadow: 0 0 0 6px rgba(110,231,183,0); }
+    }
+
+    /* Name + tagline */
+    .name {
+      font-size: 2rem; font-weight: 700;
+      letter-spacing: -.01em; text-align: center;
+      margin-bottom: 5px;
+    }
+    .tagline {
+      font-size: .8rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: .14em;
+      font-weight: 600; text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Contact buttons */
+    .contact-buttons {
+      width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .contact-buttons a {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 7px 10px; border-radius: 8px;
+      font-size: .8rem; font-weight: 600; text-decoration: none;
+      transition: all .2s; letter-spacing: .02em;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: #a7f3d0; }
+    body.dark .btn-primary { color: #0d0f14; }
+    body.dark .btn-primary:hover { color: #0d0f14; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(110,231,183,.06); }
+
+    /* Section label inside left panel */
+    .left-label {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      margin: 24px 0 12px;
+    }
+    .left-label span {
+      font-size: 1rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .16em;
+      color: var(--accent); white-space: nowrap;
+    }
+    .left-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Bio */
+    .left-bio {
+      width: 100%; font-size: 1rem; color: var(--text-dim); line-height: 1.5; text-align: justify;
+    }
+    .left-bio strong { color: var(--text); font-weight: 600; }
+
+    /* Stats */
+    .left-stats {
+      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    }
+    .left-stat {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 6px; text-align: center;
+    }
+    .left-stat .sn {
+      font-size: 1.15rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1; margin-bottom: 3px;
+    }
+    .left-stat .sl { font-size: .56rem; color: var(--text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+
+    /* Skills */
+    .left-skills { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+    .sk-row { display: flex; flex-direction: column; gap: 1px; font-size: .72rem; }
+    .sk-row .skn { color: var(--accent2); font-weight: 700; }
+    .sk-row .ski { color: var(--text-dim); font-size: .67rem; }
+
+    /* Edu summary in about */
+    .edu-summary { width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .edu-item { display: flex; align-items: flex-start; gap: 9px; }
+    .edu-item i { color: var(--accent); flex-shrink: 0; font-size: .8rem; }
+    .edu-degree { font-size: 1rem; font-weight: 700; color: var(--accent); line-height: 1.3; }
+    .edu-school { font-size: .9rem; color: var(--text-dim); margin-top: 4px; }
+
+    /* Left-panel timeline */
+    .left-timeline { width: 100%; display: flex; flex-direction: column; position: relative; }
+    .left-timeline::before {
+      content: ''; position: absolute;
+      left: 16px; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .ltl-entry { display: flex; gap: 12px; padding-bottom: 18px; position: relative; }
+    .ltl-entry:last-child { padding-bottom: 0; }
+    .ltl-dot {
+      width: 32px; height: 32px; min-width: 32px;
+      border-radius: 50%; background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; z-index: 1;
+    }
+    .ltl-dot img { width: 100%; height: 100%; object-fit: cover; }
+    .ltl-dot i { color: var(--accent); font-size: .68rem; }
+    .ltl-body { flex: 1; padding-top: 2px; }
+    .ltl-period { font-size: .8rem; color: var(--accent); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 5px; }
+    .ltl-role { font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 5px; margin-top: 5px;}
+    .ltl-org { font-size: 1rem; color: var(--accent2); font-weight: 500; margin-bottom: 5px; }
+    .ltl-text { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; font-size: .84rem; color: var(--muted); line-height: 1.55; position: relative; font-style: italic; text-align: justify;}
+    .ltl-bullets { list-style: none; display: flex; flex-direction: column; gap: 1.5px; }
+    .ltl-bullets li { font-size: .9rem; color: var(--text-dim); line-height: 1.55; padding-left: 10px; position: relative; margin-bottom: 4px; text-align: justify;}
+    .ltl-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .ltl-bullets li strong { color: var(--text); font-weight: 600; }
+
+    .ltl-subsection { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+    .ltl-subhead {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--text-dim); margin-bottom: 10px;
+    }
+    .ltl-subhead i { color: var(--accent); font-size: .68rem; }
+
+    /* Small logo/icon circle beside each extracurricular item */
+    .ltl-subsection .ltl-bullets li {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding-left: 0;
+    }
+    .ltl-subsection .ltl-bullets li::before { content: none; }
+    .ltl-sub-logo {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg); border: 1px solid var(--border);
+      flex-shrink: 0; margin-top: 1px; overflow: hidden;
+    }
+    .ltl-sub-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .ltl-sub-logo i { font-size: .9rem; color: var(--text); }
+    .ltl-sub-text { flex: 1; }
+    .ltl-sub-desc {
+      display: block; margin-top: 3px;
+      font-size: .84rem; color: var(--muted);
+      font-style: italic; line-height: 1.55; text-align: justify;
+    }
+    .ltl-bullets a {
+      color: var(--accent2); text-decoration: none;
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    .ltl-bullets a:hover { border-bottom-color: var(--accent2); }
+
+    /* ══════════════════════════════════════════════
+       RIGHT PANEL — projects & portfolio only
+    ══════════════════════════════════════════════ */
+    .right-panel {
+      flex: 1; height: 100vh;
+      overflow-y: auto; padding: 28px 44px;
+      scroll-behavior: smooth;
+    }
+    .right-panel::-webkit-scrollbar { width: 6px; }
+    .right-panel::-webkit-scrollbar-track { background: transparent; }
+    .right-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    /* Tab bar */
+    .tab-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .tab-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 10px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-dim); font-size: .82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em;
+      cursor: pointer; transition: all .2s; font-family: inherit;
+    }
+    .tab-btn i { font-size: .9rem; }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #ffffff; border-color: transparent;
+    }
+    body.dark .tab-btn.active { color: #0d0f14; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-panel.fade-out { opacity: 0; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease; }
+    .tab-panel.fade-in { animation: tabFadeIn .4s ease; }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-block { margin-bottom: 40px; }
+    .section-label { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .section-label .label-text { font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* Portfolio hero */
+    .portfolio-hero { margin-bottom: 20px; text-align: center; }
+    .portfolio-title {
+      font-size: 2rem; font-weight: 700; letter-spacing: -.01em;
+      color: var(--text);
+      line-height: 1.2; margin-bottom: 5px;
+    }
+    .portfolio-tagline { font-size: .88rem; color: var(--text-dim); line-height: 1.65; }
+
+    /* Dynamic tagline (changes per tab) */
+    .tab-tagline { font-size: .88rem; color: var(--text-dim); line-height: 1.65; margin-top: 5px; text-align: justify; }
+
+    /* Projects list */
+    .projects-list { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Project card — horizontal strip */
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: grid; grid-template-columns: 380px 1fr;
+      transition: border-color .2s;
+    }
+    .project-card:hover { border-color: rgba(110,231,183,.35); }
+    .project-preview { border-right: 1px solid var(--border); overflow: hidden; }
+    .project-preview iframe { width: 100%; height: 100%; min-height: 240px; border: none; display: block; }
+    .project-body { padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .project-body h4 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
+    .project-body p { font-size: .81rem; color: var(--text-dim); line-height: 1.7; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .project-tag { font-size: .62rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; background: rgba(56,189,248,.1); color: var(--accent2); padding: 2px 8px; border-radius: 99px; }
+    .project-links { display: flex; gap: 8px; }
+    .project-link { display: flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 600; color: var(--text-dim); text-decoration: none; padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; transition: all .2s; }
+    .project-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Portfolio grid */
+    .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .portfolio-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .portfolio-grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+    .port-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color .25s, transform .25s;
+    }
+    .port-card:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); transform: translateY(-3px); }
+
+    /* Tools row: small app-style tiles that open in a new tab */
+    .tools-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .tool-tile {
+      width: 84px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--text); text-align: center;
+    }
+    .tool-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: var(--accent);
+      transition: border-color .25s, transform .25s;
+    }
+    .tool-name { font-size: .78rem; font-weight: 600; line-height: 1.25; color: var(--text-dim); }
+    .tool-tile:hover .tool-icon, .tool-tile:focus-visible .tool-icon { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); transform: translateY(-3px); }
+    .tool-tile:hover .tool-name, .tool-tile:focus-visible .tool-name { color: var(--text); }
+    .tool-tile:focus-visible { outline: none; }
+    @media (prefers-reduced-motion: reduce) { .tool-icon { transition: none; } .tool-tile:hover .tool-icon, .tool-tile:focus-visible .tool-icon { transform: none; } }
+    .port-img { height: 300px; overflow: hidden; position: relative; }
+    .port-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .port-card:hover .port-img img { transform: scale(1.05); }
+    .port-img-overlay { position: absolute; inset: 0; }
+
+    /* Reading List: book covers shown in full, portrait aspect ratio, no cropping,
+       with a blurred version of the same cover filling the letterbox space */
+    #tabPanel-reading .port-img {
+      height: auto;
+      aspect-ratio: 2.5 / 3;
+      background: var(--bg);
+    }
+    #tabPanel-reading .port-img .cover-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(25px) brightness(1) saturate(1.5);
+      transform: scale(1.15);
+    }
+    #tabPanel-reading .port-img .cover-fg {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+    #tabPanel-reading .port-card:hover .port-img .cover-bg { transform: scale(1.15); }
+    #tabPanel-reading .port-card:hover .port-img .cover-fg { transform: scale(1.05); }
+    #tabPanel-reading .port-img-overlay { display: none; }
+
+    .port-body { padding: 15px 17px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .port-title { font-size: 1.2rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .port-desc { font-size: 1rem; color: var(--text-dim); line-height: 1.6; flex: 1; }
+    .port-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .port-tag { font-size: .6rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; background: rgba(56,189,248,.1); color: var(--accent2); padding: 2px 7px; border-radius: 99px; }
+    .port-links { display: flex; gap: 7px; padding: 0 17px 15px; }
+    .port-link { display: flex; align-items: center; gap: 5px; font-size: .68rem; font-weight: 600; color: var(--text-dim); text-decoration: none; padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; transition: all .2s; }
+    .port-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Footer */
+    .page-footer { padding-top: 24px; padding-bottom: 8px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: .7rem; color: var(--muted); }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed; top: 14px; left: 14px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-dim);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.1rem;
+      transition: all .2s; z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.72);
+      z-index: 1000; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 94vw; max-width: 1320px; height: 90vh; max-height: 860px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0,0,0,.4);
+      animation: modalIn .25s ease;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* Left: text side */
+    .modal-text {
+      padding: 32px 36px;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+    }
+    .modal-text::-webkit-scrollbar { width: 4px; }
+    .modal-text::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    /* Right: embed side */
+    .modal-embed {
+      position: relative;
+      background: var(--bg);
+      height: 100%;
+      overflow: hidden;
+    }
+    .modal-embed iframe {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+    .modal-cover-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .modal-cover-wrap .cover-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(25px) brightness(1) saturate(1.5);
+      transform: scale(1.15);
+    }
+    .modal-cover-wrap .cover-fg {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+
+
+    /* Carousel (popup, right side) */
+    .carousel { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .carousel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+    .carousel-slide.active { opacity: 1; pointer-events: auto; }
+    .carousel-slide .cover-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: blur(25px) brightness(1) saturate(1.5); transform: scale(1.15);
+    }
+    .carousel-slide .cover-fg { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+    .carousel-slide.fill img.cover-fg { object-fit: cover; }
+    .carousel-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(0,0,0,.5); color: #fff; border: 1px solid rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .carousel-btn:hover { background: rgba(0,0,0,.75); border-color: var(--accent); }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+    .carousel-dots { position: absolute; bottom: 14px; left: 0; right: 0; z-index: 3; display: flex; justify-content: center; gap: 7px; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.45); border: none; padding: 0; cursor: pointer; }
+    .carousel-dot.active { background: #fff; transform: scale(1.25); }
+
+    .modal-close {
+      position: absolute; top: 12px; right: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-dim); border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; cursor: pointer;
+      transition: all .2s; z-index: 10;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-title {
+      font-size: 1.8rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 0rem;
+    }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .modal-links { display: flex; gap: 8px; margin: 0px 0 10px; }
+    .modal-body { font-size: .90rem; color: var(--text-dim); line-height: 1.75; text-align: justify; }
+    .modal-body h5 { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 16px 0 4px; }
+    .modal-body h5:first-child { margin-top: 0; }
+    .modal-body p {font-size: .90rem; color: var(--text-dim); line-height: 1.75; text-align: justify; margin-bottom: 0.75rem; }
+    .modal-body li {padding-left: 1rem; margin-left: 2rem; padding-bottom: 0.5rem;}
+    .modal-no-embed { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: .8rem; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      body { flex-direction: column; overflow: auto; }
+      .left-panel { width: 100%; height: auto; position: static; }
+      .right-panel { height: auto; overflow-y: visible; }
+    }
+  </style>
+</head>
+<body>
+<script>
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+  }
+</script>
+
+<!-- ══════════ LEFT PANEL ══════════ -->
+<aside class="left-panel">
+
+  <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+    <i class="fa-regular fa-lightbulb" id="themeIcon"></i>
+  </button>
+  <script>
+    if (document.body.classList.contains('dark')) {
+      document.getElementById('themeIcon').className = 'fa-solid fa-lightbulb';
+    }
+  </script>
+
+  <div class="photo-ring">
+    <img src="img/--img-lizzie2.jpeg" alt="Elizabeth Riese">
+    <span class="status-dot"></span>
+  </div>
+
+  <h1 class="name">Elizabeth Riese</h1>
+  <p class="tagline">Finance · Sustainability · Data</p>
+
+  <div class="contact-buttons">
+    <a href="Resume/ER-Resume-1.pdf" target="_blank" class="btn-primary">
+      <i class="fas fa-download"></i> Download Resume
+    </a>
+    <a href="https://www.linkedin.com/in/elizabeth-r-287b50259/" target="_blank" class="btn-ghost">
+      <i class="fa-brands fa-linkedin"></i> LinkedIn
+    </a>
+    <a href="https://github.com/e-riese" target="_blank" class="btn-ghost">
+      <i class="fa-brands fa-github"></i> GitHub
+    </a>
+    <a onclick="copyEmail()" style="cursor:pointer" class="btn-ghost" id="emailBtn">
+      <i class="fa-solid fa-copy"></i> <span id="emailLabel">Copy Email</span>
+    </a>
+  </div>
+
+  <!-- About -->
+  <div class="left-label"><span>About</span></div>
+  <p class="left-bio">
+    <strong>Finance Professional with 4+ years experience in capital markets</strong>
+    with an interest in the intersection of energy economics, sustainable finance, and evidence-based policy.
+  </p>
+
+  <div class="edu-summary">
+    
+    <div class="edu-item">
+      <div class="ltl-dot"><img src="img/MIT-Logo.jpeg" alt="MIT"></div>
+      <div>
+        <div class="edu-degree">MicroMasters of Applied Science in Data, Economics & Design of Policy</div>
+        <div class="edu-school">Massachusetts Institute of Technology</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="ltl-dot"><img src="img/UofT-Logo.jpeg" alt="UofT"></div>
+      <div>
+        <div class="edu-degree">HBSc in Economics, Statistics & Mathematics</div>
+        <div class="edu-school">University of Toronto</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Timeline -->
+  <div class="left-label"><span>Experience</span></div>
+  <div class="left-timeline">
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/RBC-Symbol.jpeg" alt="RBC"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2025 – 2026 · Toronto · Jersey City </div>
+        <div class="ltl-role">Associate · Finance Quality Assurance</div>
+        <div class="ltl-org">Royal Bank of Canada · U.S. Finance CFO Group</div>
+        <div class = "ltl-text">Quality Assurance Testing for U.S. Finance Initiatives</div>
+        <ul class="ltl-bullets">
+          <li><strong>Large-Scale Re-filing Initiative</strong><br>Led a 5-person QA team through a large-scale FR Y-10/FR Y-6 re-filing 
+            initiative, overseeing sampling design, workload planning, and quality review. Prepared summary statistics and conclusions which were 
+            presented to senior stakeholders for formal issue closure. Delivered against all deadlines and was 
+            recognized with a U.S. CFO Group Quarterly Performance Award. </li>
+
+          <li><strong>1LOD Testing</strong><br>
+          Led first-line QA testing across several Federal Reserve regulatory reports (FR Y-14Q/M, FR Y-9C, FR 2052a, etc.), identifying discrepancies and 
+          escalating material findings ahead of internal audit review cycles.</li>
+
+          <li><strong>Issue Management</strong><br>Led sample-based QA testing to validate issue remediation across departments. 
+            Tested sampled records against source systems to confirm the original issue no longer existed, and formally documented 
+            findings in closure memos ahead of sign-off. Prepared monthly reporting for the Financial Regulatory Disclosure Committee 
+            and Issue Management Forum by consolidating data from Axiom into executive-level summaries.</li>
+
+          <li><strong>Structure Report Testing</strong><br>Owned end-to-end BAU testing for FR Y-10 structure reporting, designing and coordinating 
+            first-line and second-line review workflows to ensure submissions met FRB standards prior to filing.</li>           
+        </ul>
+      </div>
+    </div>
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/RBC-Symbol.jpeg" alt="RBC"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2024 – 2025 · Toronto · New York · Jersey City  </div>
+        <div class="ltl-role">Associate · Data Strategy & Analytics</div>
+        <div class="ltl-org">Royal Bank of Canada · U.S. Finance CFO Group</div>
+        <div class = "ltl-text">Regulatory Reporting support for Policy, Risk & Data Governance</div>
+
+        <ul class="ltl-bullets">
+          <li><strong>Policy and Procedures Publication</strong><br>
+            Managed the annual review and publication cycle for 60+ FRB regulatory report procedures, ensuring alignment with 
+            FRB and RBC standards and maintaining the department's centralized policy inventory.</li>   
+          <li><strong>Workflow Automation</strong><br>Built a dynamic Gantt-based project management tool in Excel, 
+            automating deadline monitoring, risk rating escalation, and workflow status updates using conditional logic eliminating 
+            manual status tracking and providing real-time visibility for the team.</li> 
+          <li><strong>Risk Assessment</strong><br>Led annual risk assessment used to evaluate and prioritise the department's 
+            60+ FRB regulatory reports by criticality. 
+            Reviewed and challenged report owner submissions for accuracy and consistency, coordinated iterative feedback with a 2LOD 
+            review team, consolidated final responses and presented findings to both the Financial 
+            Regulatory Disclosure Committee and Data Governance Committee for approval.</li> 
+          <li><strong>Governance Reporting</strong><br>Presented monthly status updates on regulatory procedures to the Financial 
+            Regulatory Disclosure Committee, covering upcoming deadlines, overdue items, and risk ratings.</li>                       
+        </ul>
+      </div>
+    </div>
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/RBC-Symbol.jpeg" alt="RBC"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2024 · RBC Career Launch Program - Rotation 3 · Toronto</div>
+        <div class="ltl-role">Analyst · Institutional Client Credit Management</div>
+        <div class="ltl-org">Royal Bank of Canada · Capital Markets Global Credit </div>
+        <div class = "ltl-text">Final rotation extended to a 6-month contract based on performance.</div>
+        <ul class="ltl-bullets">
+          <li><strong>Process Optimization</strong><br> Reduced compliance reporting volume by 100 – 200 cases weekly by developing an Excel automation tool which reduced manual processing for recurring tasks.</li>
+          <li><strong>Compliance Monitoring</strong><br> Conducted compliance reporting on funds - including limit excess/reductions, ATE triggers, and NAV monitoring – and supported the KYC process.</li>
+          <li><strong>Stakeholder Management</strong><br> Coordinated with global partners in Market Risk, Trading Credit Risk, Trading Documentation and Legal across London, New York and Toronto to resolve reporting issues.</li>
+          <li><strong>Product Knowledge</strong><br>Maintained working knowledge of trading products (FX, swaps, securities finance) and non-trading products (trade finance, letters of credit, nostro limits) to support credit risk assessments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/TFC-Symbol.jpeg" alt="RBC"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2023 · RBC Career Launch Program - Rotation 2 · Toronto</div>
+        <div class="ltl-role">Government Relations and Fundraising Associate</div>
+        <div class="ltl-org">Teach for Canada – Gakinaamaage</div>
+        <div class="ltl-text">Worked directly with non-profit partner of RBC.</div>
+        <ul class="ltl-bullets">
+          <li><strong>Fundraising Strategizing</strong><br>Tripled the organization’s average donor outreach from 30 to 100 per month by
+              developing high level fundraising strategies streamlining the donor outreach process.</li>
+          <li><strong>High-Touch Fundraising</strong><br>Fundraised $100,000 USD through high touch fundraising program in
+              support of Indigenous education, centered around corporate and foundation engagement in the U.S.</li>
+          <li><strong>Donor Engagement Optimization</strong><br>Increased the retention and engagement of U.S. donors by 70% using
+              a customized stewardship strategy created with Excel reporting and Salesforce data analysis.</li>
+          <li><strong>Executive Reporting and Communication</strong><br>Communicated and summarized the team’s weekly
+              progress to executives and key stakeholders through informative concise, and professional presentations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/RBC-Symbol.jpeg" alt="RBC"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2023 · RBC Career Launch Program - Rotation 1 · Toronto</div>
+        <div class="ltl-role">Commercial Service Advisor</div>
+        <div class="ltl-org">RBC Global Banking Customer Service</div>
+        <div class="ltl-text">Placed 2nd in Next Generation Social Innovator (NGSI) Case Competition out of 20 teams - see Career sub-section in projects for my submission.</div>
+        <ul class="ltl-bullets">
+          <li><strong>Performance Analytics & Reporting</strong><br>Built Excel reports to measure team’s email 
+            response rate performance daily, monthly, and annual; used to communicate team’s performance to VP’s and identified 
+            key trends in team’s performance.</li>
+          <li><strong>Operational Efficiency & Productivity</strong><br>Consistently exceeded the team’s daily client email request 
+            benchmark by 50% while ensuring strict client data protection guidelines and policies.</li>
+          <li><strong>Commercial Product Knowledge</strong><br>Maintained thorough knowledge of commercial banking products 
+            and services including issuing VISA card products, changing credit limits, loan/mortgage maintenance and issuing stop payments.</li>
+          <li><strong>Client Inquiry Resolution</strong><br>Investigated and identified approximately 40 unknown bank account transactions 
+            per day and communicated these directly with commercial clients in a timely and cordial manner.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Education -->
+  <div class="left-label"><span>Education</span></div>
+  <div class="left-timeline">
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/MIT-Logo.jpeg" alt="MIT"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2023 – 2024</div>
+        <div class="ltl-role">MicroMasters of Applied Science in Data, Economics & Design of Policy</div>
+        <div class="ltl-org">Massachusetts Institute of Technology</div>
+        <div class="ltl-text">This program serves as the admissions path for MIT’s Masters of Applied Science in Data, Economics, 
+            and Design of Policy. The one-year curriculum consists of rigorous, graduate level for-credit courses.</div>
+        <ul class="ltl-bullets">
+          <li>Data Analysis for Social Scientists</li>
+          <li>Designing and Running Randomized Evaluations</li>
+          <li>Energy Economics and Policy</li>
+          <li>Political Economy and Economic Development</li>
+          <li>Foundations of Development Policy</li>
+          <li>Microeconomics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/UofT-Logo.jpeg" alt="UofT"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2018 – 2022</div>
+        <div class="ltl-role">HBSc in Economics, Mathematics & Statistics</div>
+        <div class="ltl-org">University of Toronto</div>
+        <ul class="ltl-bullets">
+          <li>Macroeconomic Finance with Machine Learning Applications</li>
+          <li>Statistical Methods for Machine Learning</li>
+          <li>Applied Econometrics</li>
+          <li>Financial Economics</li>
+          <li>Energy and Regulation Economics</li>
+          <li>Economic Analysis of Law</li>
+        </ul>
+
+        <div class="ltl-subsection">
+          <div class="ltl-subhead">Extracurriculars</div>
+          <ul class="ltl-bullets">
+
+            <li>
+              <span class="ltl-sub-logo"><img src="img/logo-uwest.jpeg" alt="Explore French Immersion Program" onerror="this.style.display='none'"></span>
+              <span class="ltl-sub-text"><strong>Conversational French</strong>
+                <br><strong><a href="https://englishfrench.ca/explore/" target="_blank" rel="noopener">Explore French Immersion Program · Western University</a></strong>
+                <br><span class="ltl-sub-desc">Completed 1-month French immersion homestay and for-credit university classes in Quebec, achieving conversational fluency.</span></span>
+            </li>
+
+            <li>
+              <span class="ltl-sub-logo"><img src="img/logo-uofts.jpg" alt="Cantonese Level 1 and 2" onerror="this.style.display='none'"></span>
+              <span class="ltl-sub-text"><strong>Cantonese</strong> 
+                <br><strong><a href="https://learn.utoronto.ca/programs-courses/languages-and-translation/language-learning/cantonese" target="_blank" rel="noopener">Cantonese Level I & II · UofT School of Continuing Studies</a></strong>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ltl-entry">
+      <div class="ltl-dot"><img src="img/UW-Logo.png" alt="Waterloo"></div>
+      <div class="ltl-body">
+        <div class="ltl-period">2016 – 2018</div>
+        <div class="ltl-role">International Development & Economics</div>
+        <div class="ltl-org">University of Waterloo</div>
+        <div class="ltl-text">Successfully completed two years of Honours in International Development & Economics before transferring with a 3.8 GPA - Dean's Honours List. 
+        </div>
+        <ul class="ltl-bullets">
+          <li>International Development and Political Economy of Development</li>
+          <li>Environmental Sustainability, Ethics and Research Methods</li>
+          <li>Accounting for Development Organizations</li>
+          <li>Mathematical Economics</li>
+          <li>President's Scholarship & Faculty of Environment Scholarship</li>
+        </ul>
+
+        <div class="ltl-subsection">
+          <div class="ltl-subhead">Extracurriculars</div>
+          <ul class="ltl-bullets">
+            <li>
+              <span class="ltl-sub-logo"><img src="img/logo-wusc.png" alt="WUSC" onerror="this.style.display='none'"></span>
+              <span class="ltl-sub-text"><strong><strong>Student Refugee Program Committee</strong>
+                <br><a href="https://wusc.ca" target="_blank" rel="noopener">World University Service of Canada (WUSC)</a></strong>
+                <br><span class="ltl-sub-desc">Supported refugee students with assimilation, housing and organized 
+                donor appreciation events. Attended national WUSC global development forums in Montreal (2017) and Ottawa (2018).</span></span>
+            </li>
+
+            <li>
+              <span class="ltl-sub-logo"><img src="img/logo-heforshe.jpg" alt="HeForShe" onerror="this.style.display='none'"></span>
+              <span class="ltl-sub-text"><strong>HeForShe Writing Competition Finalist</strong>
+                <br><strong><a href="https://www.heforshe.org" target="_blank" rel="noopener">HeForShe University of Waterloo Chapter</a></strong>
+                <br><span class="ltl-sub-desc">For International Women’s Day students
+                are invited to share stories about gender equality and the empowerment of women.</span>
+                </span>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</aside>
+
+<!-- ══════════ RIGHT PANEL ══════════ -->
+<main class="right-panel" id="mainScroll">
+
+  <!-- ── Tab bar ──────────────────────────────────────────── -->
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tabBtn-projects" onclick="switchTab('projects')">
+      <i class="fa-solid fa-pen-to-square"></i> Recent Projects
+    </button>
+    <button class="tab-btn" id="tabBtn-reading" onclick="switchTab('reading')">
+      <i class="fa-solid fa-book"></i> Reading List
+    </button>
+    <button class="tab-btn" id="tabBtn-community" onclick="switchTab('community')">
+      <i class="fa-solid fa-users"></i> Community Involvement
+    </button>
+  </div>
+
+  <!-- Hero -->
+  <div class="portfolio-hero">
+    <h2 class="portfolio-title" id="portfolioTitle">Research & Analytics Portfolio</h2>
+    <p class="tab-tagline" id="tabTagline">I created this website to showcase my interest and capability in leveraging econometrics and 
+      statistical modeling to solve complex and multi-faceted environmental sustainability issues and financial markets problems.</p>
+  </div>
+
+  <!-- ══════════ TAB: RECENT PROJECTS ══════════ -->
+  <div class="tab-panel active" id="tabPanel-projects">
+
+  <!-- ── Recent Projects ─────────────────────────────────── -->
+  <section class="section-block" id="recent">
+    <div class="section-label"><span class="label-text">Recent Projects</span></div>
+    <div class="portfolio-grid">
+
+      <div class="port-card reveal" onclick="openModal('r1')" style="cursor:pointer">
+        <div class="port-img"><img src="img/proj-rec-1.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('r1')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+      <div class="port-card reveal" onclick="openModal('r2')" style="cursor:pointer">
+        <div class="port-img"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('r2')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+      <div class="port-card reveal" onclick="openModal('r3')" style="cursor:pointer">
+        <div class="port-img"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('r3')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+      <div class="port-card reveal" onclick="openModal('r4')" style="cursor:pointer">
+        <div class="port-img"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('r4')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+  <!-- ── Career ──────────────────────────────────────── -->
+  <section class="section-block" id="career">
+    <div class="section-label"><span class="label-text">Career</span></div>
+    <div class="portfolio-grid">
+
+    <div class="port-card reveal" onclick="openModal('rbc')" style="cursor:pointer">
+        <div class="port-img"><img src="img/proj-car-1.png" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">UX/UI Figma Design | RBC Budgeting App Upgrade</div>
+          <div class="port-desc">I led a team during my RBC Career Launch Program to design enhancements to the RBC Banking App, placing a close second out of 20 teams.</div>
+          <div class="port-tags"><span class="port-tag">Figma</span><span class="port-tag">UX/UI</span><span class="port-tag">Banking</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('rbc')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="https://www.figma.com/proto/ut1dvX5tcNLgXZjHGmyFhy/NOMI-Budget-App-Update---Make-it-Make-Cents?content-scaling=fixed&kind=proto&node-id=16-2&scaling=scale-down&starting-point-node-id=16%3A2" target="_blank" class="port-link"><i class="fa-brands fa-figma"></i>Figma</a>
+        </div>
+    </div>
+
+      <div class="port-card reveal" onclick="openModal('i2')" style="cursor:pointer">
+        <div class="port-img"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('i2')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── Masters ─────────────────────────────────────────── -->
+  <section class="section-block" id="masters">
+    <div class="section-label"><span class="label-text">Masters</span></div>
+    <div class="portfolio-grid">
+
+      <div class="port-card reveal" onclick="openModal('m1')" style="cursor:pointer">
+        <div class="port-img"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('m1')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+      <div class="port-card reveal" onclick="openModal('m2')" style="cursor:pointer">
+        <div class="port-img"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">New Project Coming Soon</div>
+          <div class="port-desc">.</div>
+          <div class="port-tags"><span class="port-tag">Tag</span><span class="port-tag">Tag</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('m2')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="#" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="#" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Undergraduate ───────────────────────────────────── -->
+  <section class="section-block" id="undergraduate">
+    <div class="section-label"><span class="label-text">Undergraduate</span></div>
+    <div class="portfolio-grid">
+
+      <div class="port-card reveal" onclick="openModal('u1')" style="cursor:pointer">
+        <div class="port-img"><img src="img/port-1-4.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">Further Investigation into Non-Linear Relationships between Income and Democracy</div>
+          <div class="port-desc">Building on Acemoglu's research — multiple linear regression models in Stata examining the relationship between income and democracy.</div>
+          <div class="port-tags"><span class="port-tag">Stata</span><span class="port-tag">Econometrics</span><span class="port-tag">Multiple Linear Regression</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('u1')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="https://github.com/e-riese/University-Projects/blob/main/ECO375/A2_Do.do" target="_blank" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="Project 1/Project-1.html" target="_blank" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+
+      <div class="port-card reveal" onclick="openModal('u3')" style="cursor:pointer">
+        <div class="port-img"><img src="img/port-4-1.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+        <div class="port-body">
+          <div class="port-title">Determining the Required Vaccination Coverage for COVID-19 Herd Immunity</div>
+          <div class="port-desc">Modelled Pfizer-BioNTech vaccine with diminishing returns, deriving a 70% herd immunity threshold in Stata.</div>
+          <div class="port-tags"><span class="port-tag">Stata</span><span class="port-tag">Econometrics</span><span class="port-tag">Public Health</span></div>
+        </div>
+        <div class="port-links" onclick="event.stopPropagation()">
+          <a href="#" onclick="openModal('u3')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          <a href="https://github.com/e-riese/University-Projects/blob/main/ECO375/A1/Assignment%201_Do%20File-1.do" target="_blank" class="port-link"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="Project 4/Project-4.html" target="_blank" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Tools ───────────────────────────────────────────── -->
+  <section class="section-block" id="tools">
+    <div class="section-label"><span class="label-text">Tools</span></div>
+    <div class="tools-row">
+      <a class="tool-tile" href="tools/cfa-level-1-tracker.html" target="_blank" rel="noopener" title="CFA Level I progress tracker (opens in a new tab)">
+        <span class="tool-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+        <span class="tool-name">CFA Study Tracker</span>
+      </a>
+    </div>
+  </section>
+
+  </div>
+  <!-- ══════════ END TAB: RECENT PROJECTS ══════════ -->
+
+  <!-- ══════════ TAB: READING LIST ══════════ -->
+  <div class="tab-panel" id="tabPanel-reading">
+
+    <!-- ── Finance & Economics ───────────────────────────────────── -->
+    <section class="section-block" id="reading-finance">
+      <div class="section-label"><span class="label-text">Finance & Economics</span></div>
+      <div class="portfolio-grid-3">
+
+        <div class="port-card reveal" onclick="openModal('read1')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-1-book-1.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-1-book-1.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">The Changing World Order</div>
+            <div class="port-desc">by Ray Dalio</div>
+            <div class="port-tags"><span class="port-tag">Macroeconomics</span><span class="port-tag">Political Economy</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read1')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read2')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-1-book-2.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-1-book-2.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">The Value of Everything</div>
+            <div class="port-desc">by Mariana Mazzucato</div>
+            <div class="port-tags"><span class="port-tag">Political Economy</span><span class="port-tag">Economic Theory</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read2')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read3')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-1-book-3.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-1-book-3.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">The Big Short</div>
+            <div class="port-desc">by Michael Lewis</div>
+            <div class="port-tags"><span class="port-tag">Finance</span><span class="port-tag">Economic History</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read3')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <!-- ── Sustainability ───────────────────────────────────── -->
+    <section class="section-block" id="reading-climate">
+      <div class="section-label"><span class="label-text">Climate Change & Sustainability</span></div>
+      <div class="portfolio-grid-3">
+
+        <div class="port-card reveal" onclick="openModal('read4')" style="cursor:pointer">
+                    <div class="port-img"><img class="cover-bg" src="img/cat-2-book-1.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-2-book-1.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+
+          <div class="port-body">
+            <div class="port-title">Energy and Civilization: A History</div>
+            <div class="port-desc">by Vaclav Smil</div>
+            <div class="port-tags"><span class="port-tag">Energy Economics</span><span class="port-tag">Economic History</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read4')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read5')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-2-book-2.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-2-book-2.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">Not the End of the World</div>
+            <div class="port-desc">by Hannah Ritchie</div>
+            <div class="port-tags"><span class="port-tag">Sustainability</span><span class="port-tag">Climate Change</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read5')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read6')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-2-book-3.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-2-book-3.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">Fire Weather</div>
+            <div class="port-desc">by John Valliant</div>
+            <div class="port-tags"><span class="port-tag">Climate Change</span><span class="port-tag">Oil Industry</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read6')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Development Economics ───────────────────────────────────── -->
+    <section class="section-block" id="reading-development">
+      <div class="section-label"><span class="label-text">Development Economics</span></div>
+      <div class="portfolio-grid-3">
+
+        <div class="port-card reveal" onclick="openModal('read7')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-3-book-1.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-3-book-1.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">Development as Freedom</div>
+            <div class="port-desc">by Amartya Sen</div>
+            <div class="port-tags"><span class="port-tag">Development Economics</span><span class="port-tag">Political Theory</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read7')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read8')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-3-book-2.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-3-book-2.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">Poor Economics</div>
+            <div class="port-desc">by Abhijit V. Banerjee & Esther Duflo</div>
+            <div class="port-tags"><span class="port-tag">Development Economics</span><span class="port-tag">Data Science</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read8')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read9')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-3-book-3.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-3-book-3.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">The Life You Can Save</div>
+            <div class="port-desc">by Peter Singer</div>
+            <div class="port-tags"><span class="port-tag">Altruism</span><span class="port-tag">Philosophy</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read9')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Data Science and Mathematics ───────────────────────────────────── -->
+    <section class="section-block" id="reading-data">
+      <div class="section-label"><span class="label-text">Data Science and Mathematics</span></div>
+      <div class="portfolio-grid-3">
+
+          <div class="port-card reveal" onclick="openModal('read10')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-4-book-1.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-4-book-1.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">Weapons of Math Destruction</div>
+            <div class="port-desc">by Cathy O'Neil</div>
+            <div class="port-tags"><span class="port-tag">Big Data</span><span class="port-tag">Data Ethics</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read10')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read11')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-4-book-2.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-4-book-2.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">Invisible Women</div>
+            <div class="port-desc">by Caroline Criado Perez</div>
+            <div class="port-tags"><span class="port-tag">Data Science</span><span class="port-tag">Feminism</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read11')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('read12')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/cat-4-book-3.jpg" alt="" aria-hidden="true"><img class="cover-fg" src="img/cat-4-book-3.jpg" alt="" loading="lazy" decoding="async"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">The Crest of the Peacock</div>
+            <div class="port-desc">by George Gheverghese Joseph</div>
+            <div class="port-tags"><span class="port-tag">History of Mathematics</span><span class="port-tag">Ethnomathematics</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('read12')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+
+  </div>
+  <!-- ══════════ END TAB: READING LIST ══════════ -->
+
+  <!-- ══════════ TAB: COMMUNITY INVOLVEMENT ══════════ -->
+  <div class="tab-panel" id="tabPanel-community">
+    <section class="section-block" id="community">
+      <div class="section-label"><span class="label-text">Royal Bank of Canada</span></div>
+      <div class="portfolio-grid-3">
+
+        <div class="port-card reveal" onclick="openModal('comm1')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/ci-rw-1.jpg" alt="" aria-hidden="true"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">RWomen</div>
+            <div class="port-desc">Employee network supporting women at RBC. Attended events and discussions with colleagues across the organization.</div>
+            <div class="port-tags"><span class="port-tag">Gender Equity</span><span class="port-tag">Employee Network</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('comm1')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('comm2')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/ci-rf-1.jpeg" alt="" aria-hidden="true"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">RFuture</div>
+            <div class="port-desc">Employee network for early-career colleagues at RBC. Events, networking and discussions on growing a career.</div>
+            <div class="port-tags"><span class="port-tag">Youth Support</span><span class="port-tag">Employee Network</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('comm2')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('comm3')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/ci-lg-1.jpg" alt="" aria-hidden="true"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">RBC Pride</div>
+            <div class="port-desc">Employee network supporting LGBTQ+ inclusion at RBC. Participated in events and discussions with colleagues.</div>
+            <div class="port-tags"><span class="port-tag">LGBTQ+</span><span class="port-tag">Employee Network</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('comm3')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('comm4')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/ci-rk-1.JPG" alt="" aria-hidden="true"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">RBC Race for the Kids</div>
+            <div class="port-desc">Annual charity event supporting children's causes. Took part annually with RBC colleagues.</div>
+            <div class="port-tags"><span class="port-tag">Youth Support</span><span class="port-tag">Charity</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('comm4')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('comm5')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/ci-cd-1.jpg" alt="" aria-hidden="true"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">RBC Charity Day</div>
+            <div class="port-desc">Participated in charity day with RBC colleagues.</div>
+            <div class="port-tags"><span class="port-tag">Community</span><span class="port-tag">Charity</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('comm5')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+        <div class="port-card reveal" onclick="openModal('comm6')" style="cursor:pointer">
+          <div class="port-img"><img class="cover-bg" src="img/ci-tp-1.jpg" alt="" aria-hidden="true"><div class="port-img-overlay"></div></div>
+          <div class="port-body">
+            <div class="port-title">RBC Tree Planting Groups</div>
+            <div class="port-desc">Tree planting events with RBC teams and the City of Toronto, supporting the local environment.</div>
+            <div class="port-tags"><span class="port-tag">City of Toronto</span><span class="port-tag">Environment</span></div>
+          </div>
+          <div class="port-links" onclick="event.stopPropagation()">
+            <a href="#" onclick="openModal('comm6')" class="port-link"><i class="fa-solid fa-circle-info"></i> Details</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+  <!-- ══════════ END TAB: COMMUNITY INVOLVEMENT ══════════ -->
+
+</main>
+
+<!-- ══════════ MODAL ══════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-text">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-links" id="modalLinks"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+    <div class="modal-embed" id="modalEmbed"></div>
+  </div>
+</div>
+
+<script>
+  // ── Project detail data ────────────────────────────────────
+  const projects = {
+    rbc: {
+      title: 'UX/UI Figma Design | RBC Budgeting App Upgrade',
+      tags: ['Figma', 'UX/UI', 'Mobile App Prototyping'],
+      embed: 'https://embed.figma.com/proto/ut1dvX5tcNLgXZjHGmyFhy/Untitled?node-id=16-2&starting-point-node-id=16%3A2&embed-host=share',
+      body: `
+        <h5>Challenge</h5>
+        <strong>How Can RBC Improve the Financial Wellbeing of Gen Z?</strong>
+        <br><p>As part of the RBC Career Launch Program, we had to compete in a capstone case competition called the Next Generation Social 
+        Innovator Challenge. The team I led came in 2nd place out of 20 teams with this project.</p>
+
+        <h5>Solution</h5>
+        <p>We proposed to enhance the current RBC Banking App by adding a section where you can 
+        add and track savings goals.
+        </p>
+
+        <p><strong>Our Approach</strong>
+
+        <br>One of the main financial objectives of Gen Z is to build their savings, as at the time they were just entering the workforce.
+        </p>
+
+        <p><strong>Savings Goal and Tracker</strong>
+
+        <br>We proposed an app upgrade to include a comprehensive savings goal and tracker section. This would allow users 
+        to set a specific savings goal where they could customize the purpose, amount and timeline of the goal.
+        </p>
+
+        <p><strong>Net Inflows/Outflows Diagram</strong>
+
+        <br>The Current RBC app currently already has predictive features that track your expected inflows and outflows based off of previous spending data. 
+        We proposed as part of the app upgrade we also utilise this existing feature 
+        in a section that shows the monthly summary of these expected inflows/outflows to allow users to quickly see at a glance their net position each month.
+        </p>
+
+        <h5>Judges Feedback</h5>
+        <p><strong>Criteria:</strong> Each team was scored on how well their idea addressed the problem statement, the presentation quality, estimated project cost and the 
+        feasibility of the project.
+        </p>
+        
+        <p><strong>Pros</strong>
+        <br>They loved the high quality prototype we made because it made it very easy to visualize how it would come together and given there are already existing 
+        teams at RBC dedicated to the App it would be a relatively low cost and feasible project for the bank to implement. 
+        </p>
+        <p><strong>Cons</strong>
+        <br>The project was meant to help Gen Z with their financial wellbeing, and our project did not feel specific 
+        enough to that demographic group since anyone could use it. It also mainly targeted existing clients of RBC rather than Gen Z in general 
+        who may not be existing customers. 
+        </p>
+
+        <h5>Takeaways</h5>
+        <p><strong>Figma and UX/UI</strong>
+        <br>I had no experience with app design, UX/UI and Figma before this project. We all learned how to use Figma to a competent degree through experimenting and 
+        researching.
+        </p>
+
+        <p><strong>Sales Pitches & Presenting</strong> 
+        <br>We had to not only present our project to a small panel of judges comprised of senior members of RBC, but also 
+        every other team which meant presenting to about 100+ people virtually. 
+        </p>
+
+        <p><strong>Leading Remote Teams</strong>
+        <br>The RBC Career Launch Program had people working all across Canada and we were specifically put into groups with interns who weren’t located in the 
+        same city so that we learned to work collaboratively and online through video call. It was a real challenge to get everyone motivated since 
+        no one wanted to do unpaid labor after work, but in the end I found a way to get everyone on board and kept to our project management schedule.
+        </p>
+
+        <p><strong>Longterm Personal Branding</strong>
+        <br>We were not guaranteed jobs after the RBC Career Launch Program. Only 20 or so interns out of the 100 were offered jobs with RBC once it was done. 
+        The fact that everyone on my team was offered full-time roles post-program was definitely due to the impression we left on some 
+        of the judges and was a reminder that projects like these do contribute to longterm personal branding.
+        </p>
+      `
+    },
+  };
+
+  // Generate placeholder entries for all template cards
+  ['r1','r2','r3','r4','m1','m2','m3','m4','i2'].forEach(id => {
+    projects[id] = {
+      title: 'Project Title',
+      tags: ['Tag', 'Tag'],
+      embed: '',
+      code: '#',
+      report: '#',
+      body: `
+        <h5>Project</h5>
+        Replace with a short project context sentence.
+        <h5>Description</h5>
+        Replace with a description of what you did and what the outcome was.
+        <h5>Model</h5>
+        Replace with the methods, tools, or frameworks you used.
+        <h5>Data Source</h5>
+        Replace with where your data came from.
+      `
+    };
+  });
+
+  // Reading List entries — one per book, matched to the cards above
+  projects.read1 = {
+    imageFit: 'contain',
+    title: 'The Changing World Order',
+    tags: ['Macroeconomics', 'Political Economy'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-1-book-1.jpg',
+    body: `
+      <h5>Ray Dalio</h5>
+      <p>Raymond Thomas Dalio (born August 8, 1949) is an American billionaire investor and founder of Bridgewater Associates, one of the 
+        world's largest hedge funds. Dalio is the author of the 2017 book, Principles: Life & Work, about corporate management and investment 
+        philosophy and The Changing World Order on why nations succeed and fail. As of June 2026, he has a net worth of $21.5 billion, and 
+        ranks 126th on the Bloomberg Billionaires Index.</p>
+
+      <h5>What Stood Out</h5>
+      <p>There are many books out there on the political economy relations between China and the U.S., and although this book is not strictly on that
+      topic it really touched on some of the key discussion points using historical patterns to support his claims. The topic in itself is a very interesting
+      one as it goes over the rise and fall of empires and discusses both history and economics. </p>
+
+      <p>This book also inspired me in my personal life to pursue an ancestry pathway to European citizenship as a way to expand my 
+        resources given the current changing world order we are experiencing. In the same way you would diversify a portfolio you would also want 
+        to diversify the options you have for countries to live in your own life.</p>
+
+      <p>I always also appreciate the concise versions Dalio has on his website so that you can get a quick version of his books and the key concepts.
+      For some of the more complex books I think having those kinds of short info videos are a great resource and also supplement reading the book as well.</p>
+    `
+  };
+  projects.read2 = {
+    imageFit: 'contain',
+    title: 'The Value of Everything',
+    tags: ['Political Economy', 'Economic Theory'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-1-book-2.jpg',
+    body: `
+      <h5>Mariana Mazzucato</h5>
+      <p>Mariana Francesca Mazzucato is an Italian-American-British economist and academic. She is a professor in the Economics of Innovation and 
+        Public Value at University College London (UCL) and founding director of the UCL Institute for Innovation and Public Purpose (IIPP). 
+        She is best known for her work on dynamics of technological change, the role of the public sector in innovation (including modern 
+        "mission-oriented" policies), and the concept of value in economics.</p>
+
+      <h5>What Stood Out</h5>
+       <p>I feel these days it's a trendy topic of discussion to question capitalism and how effective it is as a way of society organizing itself. One of the 
+      first questions I had before studying economics was is there really a value to money theoretically or does it solely hold power because we as a 
+      society have agreed on such? After studying, reading and working in finance I feel like I have my answers, however Mazzucato also breaks 
+      down a lot of these questions and debates into very well informed arguments. She quotes the original works of 
+      many pioneers of economics as to argue that many of them also saw the flaws in the valuation of certain goods and services, and the way she highlights
+      the value of the finance industry as a whole is a very compelling argument rooted in its history.</p>
+      
+      <p>I definitely recommend this book to people who also are curious 
+      about what we should be truly valuing in our economy and have criticisms of traditional economics taught in university as well as the 
+      efficiency of 
+      economies today. As much as this
+      book is about economics, I would argue it overlaps with a lot of other interesting topics such as sustainability, history and politics to also
+      address the question 'What is the value of everything?'.</p>
+
+    `
+  };
+  projects.read3 = {
+    imageFit: 'contain',
+    title: 'The Big Short',
+    tags: ['Finance', 'Economic History'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-1-book-3.jpg',
+    body: `
+      <h5>Michael Lewis</h5>
+      <p>Michael Lewis is an American author and financial journalist. He was a contributing editor to Vanity Fair, 
+      writing mostly on business, finance, and economics. Before this book Micheal Lewis was most famous for his books
+      <i>Liar's Poker: Rising through the Wreckage on Wall Street</i> and <i>Moneyball: The Art of Winning an Unfair Game</i>.</p>
+
+      <h5>What Stood Out</h5>
+      <p>I initially thought this was a finance book, but as I slowly read more and more, it seemed more like a horror story. 
+      It really summarizes just about everything that could go wrong, and did, when the checks and balances failed. I definitely 
+      found that it related to my time at RBC within Data Strategy & Analytics, as well as Finance Quality Assurance. A lot of 
+      the regulatory reporting I did was tied to post-2008 regulation, such as Dodd-Frank, the Fed’s stress testing (CCAR), and 
+      Basel III capital requirements. I watched the movie based on this book when it came out, but after reading it I had a much 
+      better understanding of exactly what happened and why.</p>
+      
+      <p>The book did get a bit repetitive towards the end, and at times it was difficult to fully understand when Lewis explains all 
+      the products and mechanisms behind the debt. However, I do think it’s a great place to start if you want to understand what 
+      happened from a human perspective, since a lot of the information comes straight from interviews with people who were working 
+      on Wall Street at the time.</p>
+
+    `
+  };
+  projects.read4 = {
+    imageFit: 'contain',
+    title: 'Energy and Civilization: A History',
+    tags: ['Energy Economics', 'Economic History'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-2-book-1.jpg',
+    body: `
+      <h5>Vaclav Smil</h5>
+      <p>Vaclav Smil is a scientist and policy analyst. He is a Professor at the Faculty of Environment at the University of Manitoba 
+      in Winnipeg, Canada. His interdisciplinary research interests encompass energy, environmental, food, population, economic, historical 
+      and public policy studies. His books are often recommended by Bill Gates who quotes Smil as one of his favorite authors.</p>
+
+      <h5>What Stood Out</h5>
+      <p>I first read this book in my fourth year undergraduate Energy Economics course at the University of Toronto. It completely shifted my views
+      on energy, history, human civilization and economics. I highly recommend it to anyone who has any interest in Energy Economics as it truly 
+      is one of the most important books out there on the topic. One aspect of Smil's books that differentiates from many other economic books is that 
+      they are often highly data driven. Majority of the arguments are backed with real data and research which solidify the validity of his arguments.
+      </p>
+      <p>  
+      One of my favorite parts of the book is how it shows that climate change is not a new issue. To understand where it comes from, we need 
+      to go back to the Industrial Revolution. Smil highlights that the data we use to track rising average temperatures lines up with when we 
+      started burning fossil fuels at an industrial scale. I often hear from older generations that climate change is new science from the 90s, 
+      but he argues that this isn't the right way to think about it since the science is much older, and the warming began over a century ago. 
+      It only became widely recognized and detected recently.
+      </p>
+
+
+    `
+  };
+  projects.read5 = {
+    imageFit: 'contain',
+    title: 'Not the End of the World',
+    tags: ['Sustainability', 'Climate Change'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-2-book-2.jpg',
+    body: `
+      <h5>Hannah Ritchie</h5>
+      <p>Hannah Ritchie is a Scottish data scientist who is a senior researcher at the University of Oxford in the Oxford Martin School, and 
+        deputy editor at Our World in Data. Her work focuses on sustainability, in relation to climate change, energy, food and agriculture, 
+        biodiversity, air pollution, deforestation, and public health.
+      </p>
+
+      <h5>What Stood Out</h5>
+      <p>I really enjoyed this book since most discussions on the topic of the environment and climate change feel very polar in the sense that they tend to only 
+        argue one point of view, meanwhile this book just goes by each climate topic and breaks down the situation using as much data driven 
+        research as possible. There's so much 'Doomerism' these days regarding climate change, and this book is refreshing in how it has an optimistic
+        outlook for the future. Having done quite a few courses on climate change issues I have learned that as much as there are a myriad of ongoing 
+        problems that still need to be faced, at the same time a lot of the work that society is doing now to combat climate change is helping and making a 
+        difference.
+        </p>
+        <p>
+          I definitely recommend this book to anyone who gets burnt out with the 'Doomer' or 'end of the world' narrative that is often being pushed. There is 
+          a term for the opposite of this, 'Solar Punk', which imagines a sustainable future for humanity. I would say it is a great non-fiction book which 
+          supports the Solar Punk outlook. As much as we need to think about all the ways climate change could go wrong in the future, it's also helpful to
+          think about what is going right and how it could be going better.
+          </p>
+    `
+  };
+  projects.read6 = {
+    imageFit: 'contain',
+    title: 'Fire Weather',
+    tags: ['Climate Change', 'Oil Industry'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-2-book-3.jpg',
+    body: `
+      <h5>John Vaillant</h5>
+      <p>John Vaillant is an American-Canadian writer and journalist whose work has appeared in The New Yorker, The Atlantic, National Geographic, 
+        and Outside. He has written both non-fiction and fiction books. Vaillant's fourth book, Fire Weather: The Making of a Beast, was published in 2023. 
+        It follows the events of the 2016 Fort McMurray wildfire, which caused billions of dollars' worth of damage and destroyed and 
+        forced the evacuation of over 80,000 people. It also describes the anthropological history between humans and fire, 
+        how it has shaped our societies, and how it now threatens them in the context of climate change.
+      </p>
+
+      <h5>What Stood Out</h5>
+      <p>I really liked how this book opens with explaining the natural occurring seasonal fires that happen across Canada, but then also breaks down in 
+        a very matter-of-fact way how the wildfires have been exacerbated by climate change. I feel that both climate change deniers and people who are 
+        aware of climate change still don't fully understand the relationship between naturally occurring disasters and how climate change has 
+        affected them. In a sense they are two independent phenomena that react with one another, but it feels when I talk to people they are often 
+        falsely conflated as one issue.</p>
+      <p>Having experienced the smoke of the seasonal fires in Canada myself as a newcomer to the country, I found this book informative about the 
+        weather patterns and 
+        it helped me gain context on what was going on seasonally too. </p>
+    `
+  };
+  projects.read7 = {
+    imageFit: 'contain',
+    title: 'Development as Freedom',
+    tags: ['Development Economics', 'Political Theory'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-3-book-1.jpg',
+    body: `
+      <h5>Amartya Sen</h5>
+      <p>Amartya Kumar Sen is an Indian economist and philosopher. Sen has taught and worked in England and the United States since 1972. 
+      In 1998, he received the Nobel Prize in Economic Sciences for his contributions to welfare economics. He has also made major 
+      contributions to social choice theory, economic and social justice, economic theories of famines, decision theory, development 
+      economics, public health, and the measures of well-being of countries.</p>
+
+      <h5>What Stood Out</h5>
+      <p>This book was the foundation for my first-year course I did at Waterloo in International Development and Economics. I finally got around to 
+        reading the whole thing and it is almost a crossover between an economics book and a philosophical one. Reframing a country's development as
+        the expansion of an individual's capabilities and freedoms sounds obvious and rudimentary, but as you really let that perspective shift sink in 
+        it fundamentally changes how you view freedom as a concept, moving away from economics completely.</p>
+
+      <p>Many of the topics of discussion are really the foundation for what the UN, non-profits and other world organizations use as benchmarks 
+        for success in the work that they do. I still often think about what freedom means to me in the context of Sen's perspective. In my own time
+        I think of many other ideas of how other capabilities not mentioned in the book are also relevant to the discussion and how they also overlap with
+        many of the discussions people are having now about privilege in society.</p>
+    `
+  };
+  projects.read8 = {
+    imageFit: 'contain',
+    title: 'Poor Economics',
+    tags: ['Development Economics', 'Data Science'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-3-book-2.jpg',
+    body: `
+      <h5>Abhijit V. Banerjee & Esther Duflo</h5>
+       <p>Abhijit V. Banerjee and Esther Duflo are both professors of Economics at Massachusetts Institute of Technology (MIT) and Nobel Memorial Prize 
+       in Economic Sciences laureates. They are the co-founders and co-directors of the Abdul Latif Jameel Poverty Action Lab (J-PAL), an MIT-based 
+       research center promoting the use of randomized controlled trials in policy evaluation.</p>
+      
+       <h5>What Stood Out</h5>
+      <p>I first heard of this book in my undergrad but finally got around to reading when I started my online Masters program in 
+        Applied Science in Data, Economics & Design of Policy offered by MIT as it was a required reading. The book is the 
+        foundation of one of the courses I completed on development economics. It talks about their field work research into different economic
+        trends observed for those living in poverty. It is pioneering research as most people up until their research came out assumed that those 
+        in poverty would have similar consumer data as those not in poverty.</p>
+
+      <p>One study that I found quite interesting from the book was on consumer data for rice consumption. They predicted that 
+        people would consume more rice to meet their minimum caloric intake, but in reality people chose to substitute away from rice so that 
+        they could purchase a luxury good food like seafood to eat with it. From an economic lens the consumer is being illogical, but from a human 
+        perspective I couldn't help but think wouldn't we all do that if we had the chance. No one wants to eat plain rice for every meal and would gladly
+        jump on the chance to get something a bit nicer if you had been eating rice for every meal for months on end. 
+        </p>
+      <p>I definitely recommend this book to someone who's ever asked the question 'Why are some people rich and some people poor?' Since it does offer
+         pertinent and well researched discussions on the question.</p>
+
+    `
+  };
+  projects.read9 = {
+    imageFit: 'contain',
+    title: 'The Life You Can Save',
+    tags: ['Altruism', 'Philosophy'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-3-book-3.jpg',
+    body: `
+      <h5>Peter Singer</h5>
+      <p>Peter Singer is an Australian moral philosopher who is Emeritus Ira W. DeCamp Professor of Bioethics at Princeton University. Singer's 
+      work specialises in applied ethics, approaching the subject from a secular, utilitarian perspective. His book Animal Liberation (1975) 
+      criticized intensive animal farming and speciesism, and shaped the animal rights movement. His books The Life You Can Save (2009) and 
+      The Most Good You Can Do (2015) are influential in the effective altruism movement.</p>
+
+      <h5>What Stood Out</h5>
+      <p>I first heard of this book in my undergrad years. It is one of the leading books on applied ethics and effective altruism. I was 
+        fascinated by this topic since I was young because my school would often have fundraising events and I always wondered where the money
+        was going and if it was helping. If we were raising all this money over years and years then why weren't the problems solved? Where did the 
+        money go? What was it spent on? How much of the money is going to the people we intend to help versus payroll for employees?
+        A lot of the questions I had were explored in this book. I particularly appreciated that the arguments he made in the book were backed not only
+         with real quantiative research, but also ethical arguments and thought experiments to create a hollistic perspective.<p>
+
+      <p>The charity that he identified as doing the most good was quite unexpected for me. It was an orgnization that 
+        provided mosquito nets for those living in poverty. He argued that this organization has the biggest measureable impact for the lowest cost,
+        since the nets are cheap, easy to distribute, and also make the biggest impact. Malaria is one of the most deadly diseases in the world and 
+        these nets prevent 
+        </p>
+
+      <p></p>
+    `
+  };
+  projects.read10 = {
+    imageFit: 'contain',
+    title: 'Weapons of Math Destruction',
+    tags: ['Big Data', 'Data Ethics'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-4-book-1.jpg',
+    body: `
+      <h5>Cathy O'Neil</h5>
+      <p>Catherine Helen O'Neil is an American mathematician, data scientist, and author. She is the author of the New York Times 
+      best-seller Weapons of Math Destruction, and opinion columns in Bloomberg View. O'Neil attended UC Berkeley as an undergraduate, 
+      received a Ph.D. in mathematics from Harvard University in 1999, and afterward held positions in the mathematics departments of 
+      MIT and Barnard College. In 1993 O'Neil was awarded the Alice T. Schafer Prize from the Association for Women in Mathematics and in 2019 
+      she won the MAA's Euler Book Prize for her book Weapons of Math Destruction.</p>
+
+      <h5>What Stood Out</h5>
+      <p>I wanted to check out this book after watching the documentary Coded Bias where Cathy O'Neil was featured. The documentary talks about how 
+      hidden biases exist in a lot of the technology we use today without us realizing. They argued that this is mainly attributed to the fact that 
+      there is only a small group of people of hte same demographic creating 
+      this technology without any regulations or checks on their biases when doing so. 
+      This book discusses different contexts where the algorithms that these technologies rely on cause harm without it being 
+      so obvious at a first glance.</p>
+      <p>One example I found quite interesting that I never thought about before, was how when you look up an image of a person most of the results are white men and
+        often these image datasets are used to train models, therefore the models end up having the biases basked right in so to speak. This is just one 
+        example, but there were many others of how mathematical algorithms underlying modern technology are skewed towards prioritising 
+        one group it can cause great inequity in all walks of life. We think of many of these 
+        algoirthms as unbiased since they are based on mathematics, but really we need to question a lot of the technology we use today and think about the biases in technology 
+        the same way we would with language and media. 
+        </p>
+    `
+  };
+  projects.read11 = {
+    imageFit: 'contain',
+    title: 'Invisible Women',
+    tags: ['Data Science', 'Feminism'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-4-book-2.jpg',
+    body: `
+      <h5>Caroline Criado Perez</h5>
+      <p>Caroline Emma Criado Perez OBE (born 1984) is a British feminist author, journalist and activist. 
+      She wrote Invisible Women: Exposing Data Bias in a World Designed for Men (2019) that documents the gender disparities in society 
+      and how we live in a male-dominated world. 
+      </p>
+      <h5>What Stood Out</h5>
+      <p>This was definitely a difficult read. Not because of any particular jargon or complex theories, but because after reframing and highlighting
+        so many issues in society where women are consistently made to be second class citizens one can't help but feel livid. It is an incredibly 
+        interesting and eye opening read. A few of the issues she talks we all have probably heard of, but as it dives deeper into safety regulations,
+        and womens health, there turns out to be so many hidden issues that are putting women at risk every day. 
+        </p>
+      <p>One argument that really stuck out for me was how she talked about women can rarely find safety equipment in their size, such as helmets, 
+        gloves, bulletproof vests, boots etc. which increases their risk when doing dangerous jobs but also creates barriers to entry for women
+        trying to join a lot of blue-collar jobs in general. I have heard the erroneous argument that only men are capable of doing those kinds of blue collar
+        jobs, but this argument poses a good point which is that there are so many man-made barriers for women to enter these lines of work too.
+        </p>
+      <p>I really feel that this is a book everyone should read, as it really picks out key issues that most people would have never have heard or thought of.</p>
+
+    `
+  };
+  projects.read12 = {
+    imageFit: 'contain',
+    title: 'The Crest of the Peacock',
+    tags: ['History of Mathematics', 'Ethnomathematics'],
+    embed: '', code: '', report: '',
+    image: 'img/cat-4-book-3.jpg',
+    body: `
+      <h5>George Gheverghese Joseph</h5>
+      <p>George Gheverghese Joseph, is an Indian-born African mathematician who is a specialist in the history of mathematics. 
+        He studied and conducted researches in applied mathematics and statistics, including multivariate analysis, mathematical programming, 
+        and demography. Through his research and the best selling book The Crest of the Peacock, he argued that the infinite series was invented by 
+        Kerala mathematicians in 1350, before Europeans, which garnered publicity and generated discussions in the history of maths. 
+        He is considered by many to be an early pioneer in the decolonising the curriculum movement.
+        </p>
+
+      <h5>What Stood Out</h5>
+      <p>I first read this book as part of a History of Mathematics course that I did at the University of Toronto in my undergrad. I found it incredibly 
+        interesting, as it addresses the Eurocentric historical lens of mathematics and dives deep into the history of mathematics across different cultures
+        and time periods. It fundamentally changed my perspective on mathematics as a whole, and I recommend it to anyone who associates mathematics mostly
+        with Western Civilization. 
+      </p>
+      <p>One things I found particularly thought provoking was the history of the Pythagorean theorem. I learned in school that this was named and discovered 
+        by Pythagoras in ancient Greece. However after reading this book, one realizes that many cultures had discovered it literally thousands of years before Pythagoras 
+        was even born. It's strange we still call it Pythagorean theorem and attribute it to him in any way. Some also argue that we should call it 
+        Hypotenuse Theorem to be less Eurocentric when talking about these key mathematical concepts.
+      </p>
+      <p>
+        It made me also realise that history of science and mathematics is actually a very interesting topic and is somewhat of a niche when it comes to 
+        education in both history and science. I'm definitely planning on looking into more books of a similar genre.
+      </p>
+    `
+  };
+
+  // Community Involvement popups
+  projects.comm1 = {
+    title: 'RWomen',
+    tags: ['Gender Equity','ESG'],
+    embed: '',
+    images: ['img/ci-rw-1.jpg','img/ci-rw-2.jpg'],
+    code: '',
+    report: '',
+    body: `
+      <h5>Employee Network Focused on Supporting and Advancing Women in RBC Capital Markets</h5>
+      
+      <p>RWomen was launched in 2011 and remains one of the largest represented groups in capital markets with over 800 
+        members and growing. Their mission is to be a champion for Women and their Allies in RBC Capital Markets, foster connections, 
+        and create opportunities for professional and personal development. RWomen is run by a collection of approximately 60 
+        RBC Capital Markets employee volunteers.</p> 
+        
+      <p>I attended network events, met colleagues across teams, participated in discussions on women's experiences 
+      and advancement in the workplace. Some pertinent discussion that stuck with me the most were on:</p>
+
+      <li><b>Examining the Hiring Gap:</b> How certain roles and departments in the bank are still skewed towards certain genders despite the overall gender 
+        equity gap being closed.</li>
+      <li><b>Maternity Leave & Parental Leave:</b> Maternity leave pay and issues returning to work after leave.</li>
+      <li><b>Family Life and Work:</b> Daycare options for families, considering the work day start vs school pickup/dropoff times,
+        women being perceived as less capable at work for having families versus men etc.</li>
+      <li><b>Menopause:</b> How women experience and navigate menopause in the workplace.</li>
+      <li><b>Allyship:</b> How men can be better allies in the workplace context, how to support transwomen in the workplace.</li>
+
+    `
+  };
+
+  projects.comm2 = {
+    title: 'RFuture',
+    tags: ['Mentorship','ESG'],
+    embed: '',
+    images: ['img/ci-rf-1.jpeg', 'img/ci-rf-2.jpeg', 'img/ci-rf-3.jpeg'],
+    code: '',
+    report: '',
+    body: `
+      <h5>RBC Employee Network for Early-Career and Younger Colleagues.</h5>
+      <p>I took part in networking and mentorship events on building a career as a younger employee just starting in the bank (usually defined as under 10 years experience).</p>
+      <p>Some of the advice I took away from the mentorship offered in these sessions:</p>
+      <li><b>Networking Tips:</b> Networking involves not only reaching out to people who are where you want to be, but also to people who want to be 
+        where you are, as well as colleagues operating in a similar line of work. The best way to network is also to focus on authentic relationships. </li>
+      <li><b>How to Navigate and Move in Your Career:</b> We had many specific discussions on the pros and cons of seeking out promotions at work, verses manager roles,
+        versus moving laterally across different departments, and how/why these moves can and should be done.</li>
+      <li><b>Professional Development:</b> It's important to make regular time throughout the work week for professional development. A great way to start is 
+        setting aside an hour a week to picking up extra course or skill, or prioritizing certain people or time for networking.</li>
+      <li><b>Mentorship:</b> It's important to seek out mentorship to help you with professional development as well as pay it forward and offer mentorship to others.</li>
+    `
+  };
+
+  projects.comm3 = {
+    title: 'RBC Pride',
+    tags: ['LGBTQ+','ESG'],
+    embed: '',
+    images: ['img/ci-lg-1.JPG', 'img/ci-lg-2.JPG', 'img/ci-lg-3.JPG','img/ci-lg-4.JPG'],
+    code: '',
+    report: '',
+    body: `
+      <h5>Employee network supporting LGBTQ+ inclusion and allyship.</h5>
+      <p>I attended the RBC Pride educational series and participated employee resource group events on inclusion in the workplace throughout the year. 
+        I also attended the Pride Month Initiatives hosted by the RBC Pride group.</p>
+      
+      <p></p>
+      <p>One event in particular that stuck with me was a leadership workshop organized by <b>Out Leadership’s Canada Summit 2024</b> 
+        which was focused on allyship for the LGBTQ+ community. 
+        We explored the challenges and triumphs faced by LGBTQ+ individuals in the workplace and reflected on practical ways to support and uplift them.
+      </p>
+
+      <p><b>My Key Takeaways from the Leadership Workshop</b></p>
+      <p><b>1. Allyship is a verb</b>; it’s about taking meaningful actions that create a culture of inclusion and acceptance. The honest discussions 
+        and personal stories from participants about their struggles and triumphs made me reflect on how crucial it is to be an active ally in the workplace.
+      </p>
+      <p><b>2. Approach situations with empathy and curiosity</b>; by listening actively and responding compassionately, we can create spaces where 
+        everyone feels safe to express themselves.
+      </p>
+      <p><b>3. Simple gestures of inclusion can make a world of a difference</b>; speaking up for others and checking in with people feel like small 
+        actions, but they make big impacts.
+      </p>
+      `
+  };
+
+  projects.comm4 = {
+    title: 'RBC Race for the Kids',
+    tags: ['Charity','Youth Support'],
+    embed: '',
+    images: ['img/ci-rk-1.JPG', 'img/ci-rk-2.JPG', 'img/ci-rk-3.JPG'],
+    code: '',
+    report: '',
+    body: `
+      <h5>Fundraising for Sunnybrook’s Family Navigation Project</h5>
+  
+      <p>RBC Race for the Kids is a global initiative that brings communities together to run, walk, and wheel in support of youth charities.
+        It is held every year by RBC and I took part by raising funds through sponsorship and participating in the 5km race.</p>
+        
+        <p>The Toronto race raises money specifically for the <br>Sunnybrook’s Family Navigation Project (FNP)</br>. It is Canada’s largest program and first of 
+          its kind, helping youth and their families find the guidance and support they need to thrive mentally and emotionally.
+        The team works with young people aged 11 to 29 and their families, guiding them through the mental health system to connect with trusted 
+        assessments, treatments, and supports when they are needed most. </p>
+        
+        <p>Beyond mental health and addiction services, FNP builds a broader network of support for youth, collaborating with housing programs, 
+        shelters, employment services, advocacy groups, peer networks, and newcomer services. By forging these partnerships, the team is 
+        helping create a more complete system of care that meets the diverse needs of young people.</p>
+
+
+    `
+  };
+
+  projects.comm5 = {
+    title: 'RBC Charity Day',
+    tags: ['RBC', 'Charity'],
+    embed: '',
+    images: ['img/ci-cd-1.jpg','img/ci-cd-2.jpg','img/ci-cd-3.jpg'],
+    code: '',
+    report: '',
+    body: `
+      <h5>About</h5>
+      <p>Since 2015, RBC Charity Day has invested more than $55 million in 150+ charities to support youth around the world and is a cornerstone of the
+       year-round community programs the bank supports Employees in 13 countries celebrate in person with our partners through information sessions 
+       and volunteering, bringing the commitment to life through direct community engagement and meaningful connections with the organizations the bank supports.
+      </p>
+      <p>I would occassionally volunteer with colleagues to support charities and the community through different events held throughout the year.
+        One year in particular that stuck out to me was when the founder of the Shelter Movers organization did a lecture on his work for Charity Day.
+      </p>
+      <p>I volunteered a few times with Shelter Movers which is a non-profit where volunteers help co-ordinate home moves for survivors of domestic violence.
+        It was amazing to hear the backstory of the founder and how he got started with the group, as well as how he closed a gap in the non-profit market so to speak 
+        with his idea for this organization.
+      </p>
+    `
+  };
+
+  projects.comm6 = {
+    title: 'RBC Tree Planting Groups',
+    tags: ['RBC', 'City of Toronto', 'ESG'],
+    embed: '',
+    images: ['img/ci-tp-1.jpg', 'img/ci-tp-2.jpg', 'img/ci-tp-3.jpg'],
+    code: '',
+    report: '',
+    body: `
+      <h5>RBC and the City of Toronto</h5>
+
+      <p>The City of Toronto runs tree planting events throughout the year. Every year hundreds of tree are planted around key parks and 
+      conservation areas around the city of Toronto.
+      Anyone can sign up and organize groups to participate in the planting events.
+      Teams around RBC would organize groups for tree planting events and I would volunteer for a few throughout the year with colleagues.</p>
+      
+      <p>Amid the ongoing discussions about RBC's involvement with the oil industry, it was rewarding to engage in tangible expressions of the comapny's 
+      commitment to responsible environmental stewardship.</p>
+    `
+  };
+
+  projects.u1 = {
+    title: 'Further Investigation into Non-Linear Relationships between Income and Democracy',
+    tags: ['Stata', 'Econometrics', 'Multiple Linear Regression'],
+    embed: '', reportEmbed: 'Project 1/Project-1.html', image: 'img/port-1-4.jpg',
+    code: 'https://github.com/e-riese/University-Projects/blob/main/ECO375/A2_Do.do', report: 'Project 1/Project-1.html',
+    body: `
+      <h5>Project</h5>
+      <p>This research paper was part of an econometrics course from my undergraduate degree which builds on Acemoglu's research on the relationship between
+      how a country's income level affects how democratic the country is.
+      </p>
+      <h5>Data Source and Variables</h5>
+      <p><b>Response Variable:</b> The measure of democracy used in this report is the Augmented Freedom House Political Rights Index developed by Acemoglu, et al (2008).</p>
+      <p><b>Explanatory Variable:</b> log real GDP per capita lagged to fit the time frames of the panel data appropriately from the Penn World Database.</p>
+      
+      <h5>Model</h5>
+      <p>
+          Two-way fixed effects panel specification estimating lagged log real GDP per
+          capita on the Augmented Freedom House Political Rights Index:
+        </p>
+        <p>
+          <strong>Dem</strong><sub><em>it</em></sub> =
+          &beta; ln(<em>y</em><sub><em>i,t</em>&minus;1</sub>) +
+          &mu;<sub><em>i</em></sub> + &lambda;<sub><em>t</em></sub> +
+          &epsilon;<sub><em>it</em></sub>
+        </p>
+      <h5>Results</h5>
+      <p>With the base specification regressions it appears that there isn't much to suggest that income levels causes an increase democracy, 
+        just as was concluded in Acemoglu, et al. (2008).</p>
+    `
+  };
+
+  projects.u3 = {
+    title: 'Determining the Required Vaccination Coverage for the Pfizer-BioNTech Vaccine to Achieve Herd Immunity from COVID-19',
+    tags: ['Stata', 'Econometrics', 'Public Health'],
+    embed: '', reportEmbed: 'Project 4/Project-4.html', image: 'img/port-4-1.jpg',
+    code: 'https://github.com/e-riese/University-Projects/blob/main/ECO375/A1/Assignment%201_Do%20File-1.do', report: 'Project 4/Project-4.html',
+    body: `
+      <h5>Project</h5>
+      <p>Regression analysis was performed on Pfizer-BioNTech COVID-19 vaccination data to identify marginal diminishing cases in the population, 
+        i.e. herd immunity.<h5>Description</p>
+
+      <h5>Data Source and Variables</h5>
+      <p><b>Response Variable:</b> The natural logarithm of the weekly COVID-19 cases per million people is used as a measure of the disease's spread.</p>
+      <p><b>Explanatory Variable:</b> The percentage of the population vaccinated with the first dose of Pfizer-BioNTech vaccine two weeks prior to the date recorded</p>
+
+      <h5>Model</h5>
+      <p>The percentage of two-week lag in first vaccination dose of the Pfizer-BioNTech vaccine was modelled as a commodity experiencing diminishing returns:</p>
+      <p>
+        <u>ln(Cases<sub><em>t</em></sub>)</u> = <b>7.32</b> (SE: 0.082) + <b>0.0045</b> (SE: 0.0052) <em>VaccRate<sub>t&minus;1</sub></em>
+        <br />
+        <em>n</em> = 198, <em>R</em><sup>2</sup> = &minus;0.0012
+      </p>
+      
+      <h5>Results</h5>
+      This resulted in the level of herd immunity being identified as 70% of the population.
+    `
+  };
+
+
+  
+
+  // ── Popup image carousel ───────────────────────────────────
+  let carouselIdx = 0, carouselCount = 0;
+
+  function buildCarousel(el, images, fit) {
+    carouselIdx = 0;
+    carouselCount = images.length;
+    const fill = fit === 'cover' ? ' fill' : '';
+    const slides = images.map((src, i) => `
+      <div class="carousel-slide${fill}${i === 0 ? ' active' : ''}">
+        <img class="cover-bg" src="${src}" alt="" aria-hidden="true">
+        <img class="cover-fg" src="${src}" alt="" decoding="async">
+      </div>`).join('');
+    const multi = images.length > 1;
+    const controls = multi ? `
+      <button class="carousel-btn prev" onclick="carouselGo(-1)" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="carousel-btn next" onclick="carouselGo(1)" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+      <div class="carousel-dots">${images.map((_, i) => `<button class="carousel-dot${i === 0 ? ' active' : ''}" onclick="carouselSet(${i})" aria-label="Photo ${i + 1}"></button>`).join('')}</div>` : '';
+    el.innerHTML = `<div class="carousel" id="carousel">${slides}${controls}</div>`;
+
+    // swipe support on touch screens
+    let startX = null;
+    const c = document.getElementById('carousel');
+    c.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    c.addEventListener('touchend', e => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) carouselGo(dx < 0 ? 1 : -1);
+      startX = null;
+    });
+  }
+
+  function carouselSet(i) {
+    const c = document.getElementById('carousel');
+    if (!c) return;
+    carouselIdx = (i + carouselCount) % carouselCount;
+    c.querySelectorAll('.carousel-slide').forEach((el, n) => el.classList.toggle('active', n === carouselIdx));
+    c.querySelectorAll('.carousel-dot').forEach((el, n) => el.classList.toggle('active', n === carouselIdx));
+  }
+  function carouselGo(delta) { carouselSet(carouselIdx + delta); }
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('carousel') || !document.getElementById('modalOverlay').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') carouselGo(1);
+    if (e.key === 'ArrowLeft') carouselGo(-1);
+  });
+
+  function openModal(id) {
+    event.preventDefault();
+    const p = projects[id];
+    document.getElementById('modalTitle').textContent = p.title;
+    let linksHtml = '';
+    if (p.code) linksHtml += `<a href="${p.code}" target="_blank" class="port-link"><i class="fa-brands fa-github"></i> Code</a>`;
+    if (p.report) linksHtml += `<a href="${p.report}" target="_blank" class="port-link"><i class="fa-solid fa-book-open"></i> Report</a>`;
+    document.getElementById('modalLinks').innerHTML = linksHtml;
+    document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="port-tag">${t}</span>`).join('');
+    document.getElementById('modalBody').innerHTML = p.body;
+    const embedEl = document.getElementById('modalEmbed');
+    if (p.embed) {
+      embedEl.innerHTML = `<iframe src="${p.embed}" allowfullscreen></iframe>`;
+    } else if (p.reportEmbed) {
+      embedEl.innerHTML = `<iframe src="${p.reportEmbed}"></iframe>`;
+    } else if (p.images && p.images.length) {
+      buildCarousel(embedEl, p.images, p.imageFit);
+    } else if (p.image) {
+      if (p.imageFit === 'contain') {
+        embedEl.innerHTML = `
+          <div class="modal-cover-wrap">
+            <img class="cover-bg" src="${p.image}" decoding="async" aria-hidden="true">
+            <img class="cover-fg" src="${p.image}" decoding="async">
+          </div>`;
+      } else {
+        embedEl.innerHTML = `<img src="${p.image}" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+      }
+    } else {
+      embedEl.innerHTML = `<div class="modal-no-embed"><span>No preview available</span></div>`;
+    }
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('modalEmbed').innerHTML = '';
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Tab switching ──────────────────────────────────────────
+  const tabContent = {
+    projects: {
+      title: 'Research & Analytics Portfolio',
+      tagline: 'Leveraging econometrics and statistical modeling to solve complex and multi-faceted environmental sustainability issues and financial markets problems.'
+    },
+    reading: {
+      title: 'Reading List',
+      tagline: 'This is a list of some of the books that have shaped my perspectives on Finance, Sustainability and Data. These books challenge the status quo through rigorous, data-driven critiques and are written by industry leaders at the forefront of their fields. I highly recommend them to anyone looking to understand these evolving landscapes on a deeper level.'
+    },
+    community: {
+      title: 'Community Involvement',
+      tagline: 'Communities, employee groups and charity initiatives I have taken part in, and the perspectives they have given me beyond the data.'
+    }
+  };
+
+  function switchTab(tab) {
+    const currentPanel = document.querySelector('.tab-panel.active');
+    const targetPanel = document.getElementById('tabPanel-' + tab);
+    if (currentPanel === targetPanel) return;
+
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tabBtn-' + tab).classList.add('active');
+
+    const heroTitle = document.getElementById('portfolioTitle');
+    const heroTag = document.getElementById('tabTagline');
+    [heroTitle, heroTag].forEach(el => {
+      el.style.transition = 'opacity .18s ease, transform .18s ease';
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(4px)';
+    });
+
+    currentPanel.classList.add('fade-out');
+    scroll.scrollTo({ top: 0, behavior: 'smooth' });
+
+    setTimeout(() => {
+      currentPanel.classList.remove('active', 'fade-out');
+      targetPanel.classList.add('active', 'fade-in');
+      heroTitle.textContent = tabContent[tab].title;
+      heroTag.textContent = tabContent[tab].tagline;
+      [heroTitle, heroTag].forEach(el => {
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+      });
+      setTimeout(() => targetPanel.classList.remove('fade-in'), 400);
+      setTimeout(checkReveal, 60);
+    }, 180);
+  }
+
+  // ── Theme toggle ───────────────────────────────────────────
+  function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark');
+    document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-lightbulb' : 'fa-regular fa-lightbulb';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+
+  // ── Email copy ─────────────────────────────────────────────
+  function copyEmail() {
+    navigator.clipboard.writeText('elizmriese@gmail.com').then(() => {
+      const lbl = document.getElementById('emailLabel');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => lbl.textContent = 'Email', 2000);
+    });
+  }
+
+  // ── Scroll reveal ──────────────────────────────────────────
+  const scroll = document.getElementById('mainScroll');
+  function checkReveal() {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 40) el.classList.add('visible');
+    });
+  }
+  scroll.addEventListener('scroll', checkReveal);
+  document.querySelectorAll('.reveal').forEach((el, i) => setTimeout(checkReveal, i * 60));
+</script>
+</body>
+</html>
