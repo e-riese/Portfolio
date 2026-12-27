@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Procedures Review and Publication Tracker</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6f8;--card:#fff;--ink:#17232e;--mute:#5b6b79;--line:#d5dee5;--lit:#3c9a86;--mark:#e0a030;--late:#c53a52;--note:#6d5bd0}
+@media(prefers-color-scheme:dark){:root{--bg:#131a21;--card:#1b242d;--ink:#e7eef3;--mute:#9aabb8;--line:#31404d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif;padding:20px}
+h1{margin:0;font-size:24px}p{color:var(--mute);margin:4px 0 12px}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+button{cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.wrap,#panel{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.wrap{overflow-x:auto}
+.row{display:flex;width:max-content;border-bottom:1px solid var(--line)}
+.name{position:sticky;left:0;z-index:1;width:220px;flex:none;background:var(--card);border:0;border-right:1px solid var(--line);border-radius:0;text-align:left}
+.name small{display:block;color:var(--mute)}
+.sel .name{box-shadow:inset 4px 0 var(--note)}
+.days{display:flex;gap:1px;align-items:center;padding:0 6px}
+.d{width:8px;height:20px;background:var(--line);cursor:pointer;flex:none}
+.d{position:relative}.days{padding-top:14px}.d.green{background:var(--lit)}.d.amber{background:var(--mark)}.d.red{background:var(--late)}.d.mark,.d.due{box-shadow:inset 0 0 0 2px var(--ink);height:26px}.d b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:min(420px,92vw)}textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink)}
+.d.note{background:var(--note)}.d.today{outline:2px solid var(--ink)}
+.months{display:flex;padding:0 6px;color:var(--mute)}
+.key span{margin-right:14px}.key i{display:inline-block;width:10px;height:10px;margin-right:4px}
+#panel{padding:14px;margin-top:14px}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}
+progress{width:220px}
+.list{position:sticky;left:0;width:min(960px,calc(100vw - 60px));padding:8px 12px}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px}
+input[type=color]{width:38px;padding:2px;height:30px}
+.d{width:14px}.name{width:340px;padding:6px 8px;font-size:13px}
+.title{border:0;background:none;padding:0;text-align:left;font-weight:600}
+.mini{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:6px;font-size:10px;line-height:1.5;margin-top:4px}
+.mini input{width:11px;height:11px;margin:0 3px 0 0;vertical-align:-1px}
+.months div{flex:none}.months span{display:inline-block;width:14px;margin-right:1px;font-size:8px;text-align:center}
+[hidden]{display:none!important}
+.months{background:#eceef0;color:#4a5560}.days{background:#eceef0;gap:0;padding:0 6px;align-items:stretch}
+.d,.d.green,.d.amber,.d.red,.d.note,.d.mark,.d.due,.d.today{width:15px;height:auto;background:none;box-shadow:none;outline:0;opacity:1;border-right:1px solid #fff}
+.d::before{content:"";position:absolute;left:0;right:1px;top:calc(50% - 10px);height:20px;background:var(--fill,#d5d9de)}
+.d.green{--fill:var(--lit)}.d.amber{--fill:var(--mark)}.d.red{--fill:var(--late)}.d.note{--fill:var(--note)}
+.d.mark::before,.d.due::before{box-shadow:inset 0 0 0 2px #17232e}.d.due::before{top:calc(50% - 15px);height:30px}.d.today::before{outline:2px solid #17232e}
+.d b{bottom:auto;top:calc(50% - 32px);color:#17232e}
+@media(prefers-color-scheme:dark){.months,.days{background:#242d36;color:#b6c4cf}.d,.d.green,.d.amber,.d.red,.d.note,.d.mark,.d.due,.d.today{border-color:#4a5763}.d::before{background:var(--fill,#34404b)}.d.mark::before,.d.due::before,.d.today::before{box-shadow:inset 0 0 0 2px #fff}.d b{color:#fff}}
+.row{min-height:64px}.pie{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:5px}
+#all{margin-left:auto}
+.wrap{max-height:65vh;overflow:auto}
+.row.head{position:sticky;top:0;z-index:3;min-height:0;background:var(--card)}
+.d::before{top:18px}.d.due::before{top:13px}.d b{top:3px;line-height:1}.d.due b{top:0}
+.name{padding-right:58px}.corner{position:absolute;top:6px;right:8px;text-align:center;font-size:11px}
+.corner .pie{display:block;width:24px;height:24px;margin:0 auto}
+.chip{display:inline-block;width:9px;height:9px;margin:0 4px 0 6px}
+.mini{grid-template-columns:auto 1fr;margin-right:-50px}.mini label{white-space:nowrap}
+.months div{box-shadow:inset 2px 0 #cdd4db}.d[data-d$="-01"]{border-left:2px solid #cdd4db}
+.name small.status{display:flex;justify-content:space-between;align-items:center;margin-right:-50px}.status .chip{margin:0 0 0 5px}.status span span{vertical-align:-1px}
+.months strong{margin-left:6px}
+#showadd{margin-left:auto}
+.row.head .name{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-left:8px solid transparent;font-weight:600;color:var(--ink)}
+#all{margin:0;font-size:11px;font-weight:400;padding:2px 8px}
+textarea.desc{display:block;background:transparent;border:1px solid transparent;border-radius:6px;padding:4px;margin:0 -5px;color:var(--ink);resize:vertical}
+textarea.desc:hover{border:1px dashed var(--line)}textarea.desc:focus{border:1px solid var(--line);background:var(--bg)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px;margin:10px 0;max-width:760px}
+.pair label{display:flex;flex-direction:column;gap:2px;color:var(--mute)}
+.row.head .name{font-size:16px}
+.name{cursor:pointer}
+.split{display:flex;flex-wrap:wrap;gap:24px}.fields{flex:3 1 460px}
+.summary{flex:1 1 220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.bigpie{width:150px;height:150px;border-radius:50%}.big{font-size:22px;font-weight:600}
+.bigchip{display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:-2px}
+.d::before{top:calc(50% - 10px)}.d.due::before{top:calc(50% - 15px)}.d b{top:calc(50% - 25px)}.d.due b{top:calc(50% - 28px)}
+.lob{font-size:18px}.due{font-size:18px}.summary{text-align:center}
+.due{font-weight:700}
+.d.today::before{outline:0;box-shadow:none;left:-2px;right:-1px;top:calc(50% - 14px);height:28px;z-index:1}
+.d.today.mark::before,.d.today.due::before{box-shadow:inset 0 0 0 2px #17232e}.d.today.due::before{top:calc(50% - 18px);height:36px}
+@media(prefers-color-scheme:dark){.d.today.mark::before,.d.today.due::before{box-shadow:inset 0 0 0 2px #fff}}
+.d.past::before{opacity:.35}
+.d.today::after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:calc(50% - 24px);border:6px solid transparent;border-bottom:0;border-top:8px solid var(--ink);z-index:2}
+.d.today.mark::after{top:calc(50% - 35px)}.d.today.due::after{top:calc(50% - 38px)}
+.row:not(.head){min-height:80px}
+.fields{flex:2 1 460px}.notesbox{flex:1 1 230px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;max-height:420px;overflow-y:auto}
+.notesbox h3{margin:0 0 4px;font-size:14px}.notesbox p{white-space:pre-line;color:var(--ink)}.notesbox textarea.desc{width:100%;margin:0}
+.form{flex:3 1 640px;display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.notesbox{display:flex;flex-direction:column;gap:2px;margin:10px 0;padding:0;border:0;max-height:none;overflow:visible}
+.notesbox>span{color:var(--mute)}
+.inner{flex:1;position:relative;min-height:150px;border:1px solid var(--line);border-radius:6px}
+.scroll{position:absolute;inset:0;overflow-y:auto;padding:5px 9px}
+.d.past.mark::before,.d.past.due::before,.d.past.note::before,.d.done::before{opacity:1}
+.d.today.done::after{top:calc(50% - 39px)}.d.done b{font-size:13px}
+.d.done::before,.d.today.done::before{content:"★";display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;line-height:1;text-shadow:0 0 2px #000,0 0 2px #000}
+textarea.general{flex:1;width:100%;min-height:150px;resize:none;border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<h1>Procedures Review and Publication Tracker</h1>
+<p>Click a day to read or add comments. Click a report name for tasks and contacts. All names and data are made up.</p>
+<div class="bar"><button id="prev">Previous year</button><strong id="year"></strong><button id="next">Next year</button><button id="jump">Go to today</button><button id="showadd">Add report</button><button id="showset">Edit lines of business</button><button id="showrisk">Edit Risk Colours</button><button id="export" hidden>Save copy for website</button></div>
+<p class="key"><span><i style="background:var(--lit)"></i>On Track</span><span><i style="background:var(--mark)"></i>At Risk: No Draft within 14 Days of Due Date</span><span><i style="background:var(--late)"></i>Overdue</span><span><i style="background:var(--note)"></i>Has Comments</span></p>
+<div id="settings" hidden></div>
+<div id="riskset" class="bar" hidden></div>
+<form class="bar" id="add" hidden><input name="name" placeholder="Report name" required aria-label="Report name"><select name="entity" id="ent" aria-label="Line of business"></select><input name="owner" placeholder="Owner" required aria-label="Owner"><label>Last approved <input name="last" type="date" min="1900-01-01" max="2100-12-31" required></label><button>Add report</button></form>
+<div class="bar"><input id="q" type="search" placeholder="Search report name" aria-label="Search report name"><label>Line of business <select id="fl"></select></label><label>Report <select id="fr"></select></label><label>Due <select id="fd"><option value="">All</option><option value="over">Overdue</option><option value="7">Within 7 days</option><option value="14">Within 14 days</option><option value="30">Within 30 days</option><option value="60">Within 60 days</option><option value="90">Within 90 days</option><option value="later">In over 90 days</option></select></label><label>Risk <select id="fk"><option value="">All</option><option value="green">On Track</option><option value="amber">At Risk</option><option value="red">Overdue</option></select></label><button id="clear">Clear filters</button></div>
+<div class="wrap" id="grid"></div>
+<div id="panel"></div>
+<dialog id="confirm"><p>Remove <strong id="dn"></strong>? Its comments and history will be deleted.</p><div class="bar"><button id="no">Cancel</button><button id="yes">Remove report</button></div></dialog>
+<dialog id="addver"><p id="vp"></p><label>New due date <input type="date" id="vd" min="1900-01-01" max="2100-12-31"></label><div class="bar"><button id="vno">Cancel</button><button id="vyes">Add Version</button></div></dialog>
+<dialog id="pop"><strong id="pt"></strong><textarea id="nt" rows="5" aria-label="Comments"></textarea><div class="bar"><button id="ns">Save comments</button><button id="close">Close</button><button id="unstar" hidden>Remove star</button></div></dialog>
+<script type="application/json" id="seed">null</script>
+<script>
+const DAY=864e5,SRC='<!doctype html>\n'+document.documentElement.outerHTML,SEED=JSON.parse(document.getElementById('seed').textContent||'null'),KEY='tracker365v3'+(SEED?SEED.stamp:''),R=[90,60,30,14,7];
+const TASKS=[...R.map(n=>n+'-day reminder sent'),'Draft submitted','First review complete','Second review complete','Approval obtained','Uploaded to Central Inventory'];
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const n=new Date(),today=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=id=>document.getElementById(id);
+const PCT=[5,10,15,20,25,45,60,75,90,100];
+let ents=[['US operations','#3b78c4'],['Canada bank','#a2559c'],['Capital markets','#c4673b'],['Wealth management','#5a8f3c']].map(([name,color])=>({name,color}));
+let colors={green:'#3c9a86',amber:'#e0a030',red:'#c53a52'};
+let showBoxes=true;
+const mail=s=>s.toLowerCase()+'@example.com';
+let data=[['Liquidity summary',0,'Alex','Noor',372,6],['Capital schedule',0,'Priya','Leo',340,4],['Annual holding company report',0,'Sam','Ana',355,3],['Deposit statistics',1,'Jordan','Kim',150,0],['Intercompany exposures',1,'Alex','Leo',230,0],['Securities holdings',2,'Priya','Noor',90,0],['Client asset report',3,'Mei','Ana',280,1]].map(([name,e,owner,worker,ago,k])=>({name,entity:e,owner,email:mail(owner),worker,workerEmail:mail(worker),last:iso(today-ago*DAY),done:TASKS.map((_,i)=>i<k),notes:{}}));
+data[1].notes[iso(today-3*DAY)]='Draft is with the team lead.';
+if(SEED){data=SEED.data;ents=SEED.ents;colors=SEED.colors}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.data){data=s.data;ents=s.ents;colors=s.colors}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({data,ents,colors}))}catch(e){}};
+let year=n.getFullYear(),sel=data[0],day=iso(today);
+const due=r=>r.ext?Date.parse(r.ext):Date.parse(r.last)+365*DAY;
+const left=r=>Math.round((due(r)-today)/DAY);
+const pct=r=>{const i=r.done.lastIndexOf(true);return i<0?0:PCT[i]};
+const risk=r=>r.completed?(r.completed<=iso(due(r))?'green':'red'):r.done.slice(5).every(Boolean)?'green':left(r)<0?'red':left(r)<=14&&!r.done[5]?'amber':'green';
+const hue=r=>ents[r.entity].color;
+const boxes=(r,i)=>TASKS.map((t,k)=>`<label><input type="checkbox" data-r="${i}" data-t="${k}"${r.done[k]?' checked':''}> ${t}</label>`).join('');
+function paint(){
+  const keep=$('fl').value;
+  $('fl').innerHTML='<option value="">All</option>'+ents.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('');
+  $('fl').value=keep||'';
+  for(const [v,c] of [['--lit',colors.green],['--mark',colors.amber],['--late',colors.red],['--note',colors.note||'#6d5bd0']])document.documentElement.style.setProperty(v,c);
+  $('ent').innerHTML=ents.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('');
+  $('riskset').innerHTML=[['green','On Track'],['amber','At Risk'],['red','Overdue'],['note','Has Comments']].map(([k,l])=>`<label>${l} <input type="color" data-c="${k}" value="${colors[k]||'#6d5bd0'}"></label>`).join('');
+  $('settings').innerHTML=`<div class="bar">${ents.map((e,i)=>`<span><input data-en="${i}" value="${esc(e.name)}" aria-label="Name"><input type="color" data-ec="${i}" value="${e.color}" aria-label="Colour"><button data-x="${i}">Delete</button></span>`).join('')}<button id="more">Add line of business</button></div>`;
+}
+const label=r=>r.completed?'Completed '+r.completed:left(r)<0?-left(r)+' days overdue':left(r)+' days left';
+
+const shown=r=>{const q=($('q').value||'').trim().toLowerCase(),l=$('fl').value||'',f=$('fr').value||'';const w=$('fd').value||'',k=$('fk').value||'',n=left(r);const dueOk=!w||!r.completed&&(w==='over'?n<0:w==='later'?n>90:n>=0&&n<=+w);return dueOk&&(!k||risk(r)===k)&&r.name.toLowerCase().includes(q)&&(l===''||r.entity===+l)&&(f===''||r.name===f)};
+function render(){
+  data.forEach(r=>{migrate(r);r.vers[r.vi]=snap(r)});
+  const pick=$('fr').value||'';
+  $('fr').innerHTML='<option value="">All</option>'+[...new Set(data.map(r=>r.name))].sort().map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('fr').value=pick;
+  data.sort((a,b)=>a.entity-b.entity||a.name.localeCompare(b.name));
+  const x=$('grid').scrollLeft,y=$('grid').scrollTop,start=Date.UTC(year,0,1),len=(Date.UTC(year+1,0,1)-start)/DAY;
+  $('year').textContent=year;
+  let months='';
+  for(let m=0;m<12;m++){const d=new Date(Date.UTC(year,m+1,0)).getUTCDate();months+=`<div style="width:${d*15}px"><strong>${new Date(year,m).toLocaleString('en',{month:'short'})}</strong><br>${Array.from({length:d},(_,j)=>`<span>${j+1}</span>`).join('')}</div>`}
+  $('grid').innerHTML=`<div class="row head"><span class="name">Report<button id="all">Show/Hide Tasks</button></span><div class="months">${months}</div></div>`+data.map((r,i)=>{
+    if(!shown(r))return '';
+    const last=Date.parse(r.last),end=due(r);let cells='';
+    for(let k=0;k<len;k++){
+      const t=start+k*DAY,d=iso(t);let c='d',tag='';
+      const from=r.vi&&last<end?last:Math.min(last,end-365*DAY),to=r.completed?Math.min(today,Date.parse(r.completed)):today;
+      if(t>=from&&t<=to)c+=' '+risk(r)+(r.completed?' past':'');
+      const m=R.find(v=>t===end-v*DAY);
+      if(m){c+=' mark';tag=m}
+      if(t===end){c+=' due';tag='Due'}
+      if(r.notes[d])c+=' note';
+      if(t===today)c+=' today';
+      if(r.completed===d)c+=' done';
+      cells+=`<i class="${c}" data-i="${i}" data-d="${d}" title="${d}${r.notes[d]?': '+esc(r.notes[d]):''}">${tag?`<b>${tag}</b>`:''}</i>`;
+    }
+    return `<div class="row${r===sel?' sel':''}"><div class="name" data-row="${i}" style="border-left:8px solid ${hue(r)}"><button class="title" data-i="${i}">${esc(r.name)}</button><small style="color:${hue(r)}">${esc(ents[r.entity].name)}</small><small class="status"><span>${label(r)}</span><span>${{green:'On Track',amber:'At Risk',red:'Overdue'}[risk(r)]}<span class="chip" style="display:inline-block;background:var(${{green:'--lit',amber:'--mark',red:'--late'}[risk(r)]})"></span></span></small><span class="corner"><span class="pie" style="background:conic-gradient(var(${{green:'--lit',amber:'--mark',red:'--late'}[risk(r)]}) ${pct(r)}%,var(--line) 0)" aria-hidden="true"></span>${pct(r)}%</span>${showBoxes?`<div class="mini">${boxes(r,i)}</div>`:''}</div><div class="days">${cells}</div></div>`;
+  }).join('')+(data.some(shown)?'':'<p style="padding:8px">No reports match. Clear the filters to see all.</p>');
+  $('grid').scrollLeft=x;$('grid').scrollTop=y;
+  panel();
+}
+
+const F=['last','ext','done','tick','notes','comments','completed'];
+const snap=r=>Object.fromEntries(F.map(f=>[f,r[f]]));
+function migrate(r){
+  if(r.vers)return r;
+  const old=(r.hist||[]).map(q=>({last:q.from,ext:q.due,done:q.done||TASKS.map(()=>false),completed:q.to,comments:'',notes:Object.fromEntries(Object.entries(r.notes).filter(([d])=>d>=q.from&&d<=q.to))}));
+  old.forEach(v=>Object.keys(v.notes).forEach(d=>delete r.notes[d]));
+  delete r.hist;r.vers=[...old,snap(r)];r.vi=r.vers.length-1;return r;
+}
+function show(r,i){F.forEach(f=>r[f]=r.vers[i][f]);r.vi=i}
+const vname=(r,i)=>{const m=v=>new Date(due(v)).toLocaleString('en',{month:'short',year:'numeric',timeZone:'UTC'}),n=r.vers.slice(0,i).filter(v=>m(v)===m(r.vers[i])).length;return m(r.vers[i])+(n?' ('+(n+1)+')':'')};
+function focusYear(r){year=+(r.completed||iso(Math.min(today,due(r)))).slice(0,4)}
+function panel(){
+  const r=sel,box=$('panel');
+  if(!r){box.textContent='Add a report to begin.';return}
+  migrate(r);r.vers[r.vi]=snap(r);
+  box.style.borderLeft='8px solid '+hue(r);
+  const owed=R.map((v,i)=>[v,i]).filter(([v,i])=>left(r)<=v&&!r.done[i]).pop();
+  const warn=left(r)<=14&&!r.done[5]?'First draft has not been submitted for review 14 days before deadline.':owed?`The ${owed[0]}-day reminder has not been ticked.`:'';
+  const field=(f,l)=>`<label>${l}<input data-f="${f}" value="${esc(r[f]||'')}"></label>`;
+  box.innerHTML=`<h2 style="margin:0">${esc(r.name)}</h2><div style="margin:4px 0"><strong class="lob" style="color:${hue(r)}">${esc(ents[r.entity].name)}</strong></div>
+  <div class="big"><span class="bigchip" style="background:var(${{green:'--lit',amber:'--mark',red:'--late'}[risk(r)]})"></span>${{green:'On Track',amber:'At Risk',red:'Overdue'}[risk(r)]} - Status: ${r.done[r.tick]?TASKS[r.tick]:r.done.includes(true)?TASKS[r.done.lastIndexOf(true)]:left(r)>90?'Due in Over 90 Days':'No tasks ticked yet'}</div>
+  <p><strong>${warn}</strong></p>
+  <div class="bar"><label>Version <select data-ver="1">${r.vers.map((v,i)=>`<option value="${i}"${i===r.vi?' selected':''}>${vname(r,i)}</option>`).join('')}</select></label><button id="addv">Add Version</button>${r.vers.length>1?'<button id="delv">Delete Version</button>':''}<span>${r.vi?'Previous version completed on: '+(r.vers[r.vi-1].completed||'not completed'):''}</span></div>
+  <div class="split"><div class="form"><div class="fields">
+  <div class="pair">${field('name','Report name')}<label>Line of business<select data-f="entity">${ents.map((e,i)=>`<option value="${i}"${i==r.entity?' selected':''}>${esc(e.name)}</option>`).join('')}</select></label></div>
+  <div class="pair"><label>Due date<input type="date" min="1900-01-01" max="2100-12-31" data-f="ext" value="${iso(due(r))}"></label><label>Completed on<input type="date" min="1900-01-01" id="cd" data-f="completed" value="${esc(r.completed||'')}" max="${iso(today)}"></label></div>
+  <div class="bar"><button id="cycle">Complete Version</button><span id="msg" role="status"></span></div>
+  <div class="pair">${field('owner','Owner')}${field('worker','Worked on by')}</div>
+  <div class="pair">${field('email','Owner email')}${field('workerEmail','Preparer email')}</div>
+  
+  </div><div class="notesbox"><span>Comments</span><textarea class="general" data-f="comments" rows="6" aria-label="Comments" placeholder="Click to add a comment">${esc(r.comments||'')}</textarea></div></div><div class="summary"><span class="bigpie" style="background:conic-gradient(var(${{green:'--lit',amber:'--mark',red:'--late'}[risk(r)]}) ${pct(r)}%,var(--line) 0)" aria-hidden="true"></span><div style="font-size:22px">${pct(r)}% complete</div><div class="due">Due ${iso(due(r))}</div><div class="due">${label(r)}</div></div></div>
+  <div class="bar"><button id="mail">Draft reminder email</button></div>
+  <h3 style="margin:8px 0 2px;font-size:14px">Report Description</h3><textarea class="desc" data-f="desc" rows="3" aria-label="Report Description" placeholder="Click to add a description">${esc(r.desc||'')}</textarea>
+  <div class="bar"><button id="del">Remove report</button></div>`;
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target,i=t.closest('[data-i]');
+  const row=t.closest('[data-row]');
+  if(row&&!i&&!t.closest('label,input')){sel=data[row.dataset.row];render();return}
+  if(i){sel=data[i.dataset.i];if(i.dataset.d)day=i.dataset.d;render();if(i.dataset.d){$('pt').textContent=sel.name+', '+day;$('nt').value=sel.notes[day]||'';$('unstar').hidden=sel.completed!==day;$('pop').showModal()}return}
+  if(t.id==='prev'&&year>1900){year--;render()}
+  if(t.id==='next'&&year<2100){year++;render()}
+  if(t.id==='jump'){jump()}
+  if(t.id==='ns'){const d=day,v=$('nt').value.trim();if(v)sel.notes[d]=v;else delete sel.notes[d];save();$('pop').close();render()}
+  if(t.id==='unstar'){delete sel.completed;save();$('pop').close();render()}
+  if(t.id==='close')$('pop').close();
+  if(t.id==='mail'){
+    const body=`Hi ${sel.owner},\n\nThe annual review of the ${sel.name} procedures is due on ${iso(due(sel))} (${label(sel)}).\n\nCould you send me an update?\n\nThanks`;
+    location.href=`mailto:${[sel.email,sel.workerEmail].filter(Boolean).map(encodeURIComponent).join(',')}?subject=${encodeURIComponent('Procedure review due: '+sel.name)}&body=${encodeURIComponent(body)}`;
+  }
+  if(t.id==='cycle'){const d=$('cd').value||iso(today);if(d>iso(today)){$('msg').textContent='Completion date cannot be in the future.';return}sel.completed=d;save();render()}
+  if(t.id==='addv'){const v=sel.vers[sel.vers.length-1];$('vp').textContent='Previous version completed on: '+(v.completed||'not completed yet');$('vd').value=iso((v.completed?Date.parse(v.completed):due(v))+365*DAY);$('addver').showModal()}
+  if(t.id==='vno')$('addver').close();
+  if(t.id==='vyes'){const due2=$('vd').value,v=sel.vers[sel.vers.length-1];if(!due2||due2<'1900-01-01'||due2>'2100-12-31')return;
+    sel.vers.push({last:v.completed||iso(due(v)),ext:due2,done:TASKS.map(()=>false),notes:{},comments:''});show(sel,sel.vers.length-1);focusYear(sel);save();$('addver').close();render()}
+  if(t.id==='delv'){if(t.textContent!=='Click to confirm'){t.textContent='Click to confirm';return}sel.vers.splice(sel.vi,1);show(sel,sel.vers.length-1);focusYear(sel);save();render()}
+  if(t.id==='all'){showBoxes=!showBoxes;render()}
+  if(t.id==='showadd')$('add').hidden=!$('add').hidden;
+  if(t.id==='export'){
+    const json=JSON.stringify({stamp:Date.now(),data,ents,colors}).replace(/</g,'\\u003c');
+    const out=SRC.replace(/(<script type="application\/json" id="seed">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='review-tracker.html';a.click();
+  }
+  if(t.id==='showrisk')$('riskset').hidden=!$('riskset').hidden;
+  if(t.id==='showset')$('settings').hidden=!$('settings').hidden;
+  if(t.id==='clear'){$('q').value=$('fl').value=$('fr').value=$('fd').value=$('fk').value='';render()}
+  if(t.dataset.x){const x=+t.dataset.x,used=data.filter(r=>r.entity===x).length;
+    if(used){t.textContent='Move its '+used+' report(s) first';return}
+    if(ents.length===1){t.textContent='Keep at least one';return}
+    if(t.textContent!=='Click to confirm'){t.textContent='Click to confirm';return}
+    ents.splice(x,1);data.forEach(r=>{if(r.entity>x)r.entity--});$('fl').value='';save();paint();render()}
+  if(t.id==='more'){ents.push({name:'New line of business',color:'#777777'});save();paint()}
+  if(t.id==='del'){$('dn').textContent=sel.name;$('confirm').showModal()}
+  if(t.id==='no')$('confirm').close();
+  if(t.id==='yes'){data.splice(data.indexOf(sel),1);sel=data[0];save();$('confirm').close();render()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.ver){show(sel,+t.value);focusYear(sel);save();render();return}
+  if(d.f==='completed'&&t.value>iso(today)){t.value=sel.completed||'';return}
+  if(t.type==='date'&&t.value&&(t.value<'1900-01-01'||t.value>'2100-12-31'))return;
+  if(['fl','fr','fd','fk'].includes(t.id))render();
+  if(d.t){data[d.r].done[d.t]=t.checked;if(t.checked)data[d.r].tick=+d.t;save();render()}
+  if(d.f==='name'&&!t.value.trim()){t.value=sel.name;return}
+  if(d.f){if(d.f==='ext'){t.value?sel.ext=t.value:delete sel.ext}else sel[d.f]=d.f==='entity'?+t.value:t.value;save();render()}
+  if(d.en){ents[d.en].name=t.value;save();paint();render()}
+  if(d.ec){ents[d.ec].color=t.value;save();render()}
+  if(d.c){colors[d.c]=t.value;save();paint()}
+});
+$('q').addEventListener('input',render);
+$('add').addEventListener('submit',e=>{
+  e.preventDefault();
+  sel={...Object.fromEntries(new FormData(e.target)),entity:+$('ent').value,done:TASKS.map(()=>false),notes:{}};
+  data.push(sel);e.target.reset();$('add').hidden=true;$('q').value=$('fl').value=$('fr').value=$('fd').value=$('fk').value='';save();render();
+});
+function jump(){year=n.getFullYear();render();const c=document.querySelector('.today');if(c)$('grid').scrollLeft+=c.getBoundingClientRect().left-$('grid').getBoundingClientRect().left-$('grid').clientWidth*.75}
+paint();jump();
+if(location.hash==='#edit')document.getElementById('export').hidden=false;
+</script>
+</body>
+</html>
